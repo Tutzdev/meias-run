@@ -1,1 +1,7 @@
-<svg viewBox="0 0 240 320" aria-hidden="true"><path d="M70 10h90v170l50 50c25 25 10 70-30 70-20 0-30-5-45-20l-65-70z" fill="{{ colorway.base_color }}"/></svg>
+{% if colorway.height == "low" %}
+  {% include "catalog/sock/drawing.html" with top=148 %}
+{% elif colorway.height == "high" %}
+  {% include "catalog/sock/drawing.html" with top=14 %}
+{% else %}
+  {% include "catalog/sock/drawing.html" with top=82 %}
+{% endif %}
