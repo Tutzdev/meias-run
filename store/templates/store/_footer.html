@@ -2,11 +2,11 @@
 <footer class="rodape">
   <div class="pagina rodape-linha">
     <div class="rodape-loja">
-      <p class="rodape-cidade">Meias entregues em mãos em {{ store_city }}.</p>
+      <p class="rodape-cidade">Meias entregues em mãos em {{ store_city }}. Venda independente, sem loja física.</p>
       {% if store.seller_name or store.seller_document or store.seller_address or store.seller_email %}
         <address>
           {% if store.seller_name %}<span>{{ store.seller_name }}</span>{% endif %}
-          {% if store.seller_document %}<span>CPF ou CNPJ {{ store.seller_document }}</span>{% endif %}
+          {% if store.seller_document %}<span>{{ store.document_label }} {{ store.seller_document }}</span>{% endif %}
           {% if store.seller_address %}<span>{{ store.seller_address }}</span>{% endif %}
           {% if store.seller_email %}<a href="mailto:{{ store.seller_email }}">{{ store.seller_email }}</a>{% endif %}
         </address>

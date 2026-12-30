@@ -78,6 +78,20 @@ def test_terms_identify_the_seller_when_details_are_filled(client):
     assert "aparecem aqui antes" not in text
 
 
+@pytest.mark.parametrize(
+    ("document", "label"),
+    [("000.000.000-00", "CPF"), ("00.000.000/0000-00", "CNPJ")],
+)
+def test_the_seller_document_is_named_by_its_kind(document, label):
+    assert open_store(seller_document=document).document_label == label
+
+
+def test_terms_say_there_is_no_physical_shop(client):
+    open_store(seller_name="Vendedor Teste", seller_document="000.000.000-00", seller_address="Rua Teste")
+
+    assert "não há loja física" in page_text(client, "store:terms")
+
+
 @pytest.mark.parametrize("name", ["store:terms", "store:privacy"])
 def test_every_topic_link_points_to_a_section(client, name):
     text = page_text(client, name)

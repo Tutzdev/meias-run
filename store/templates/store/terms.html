@@ -33,11 +33,11 @@
         {% if store.seller_name and store.seller_document and store.seller_address %}
           <dl>
             <div><dt>Nome</dt><dd>{{ store.seller_name }}</dd></div>
-            <div><dt>CPF ou CNPJ</dt><dd>{{ store.seller_document }}</dd></div>
+            <div><dt>{{ store.document_label }}</dt><dd>{{ store.seller_document }}</dd></div>
             <div><dt>Endereço de contato</dt><dd>{{ store.seller_address }}</dd></div>
             {% if store.seller_email %}<div><dt>E-mail</dt><dd>{{ store.seller_email }}</dd></div>{% endif %}
           </dl>
-          <p>O endereço acima serve para contato. O lugar da entrega é combinado no WhatsApp.</p>
+          <p><strong>A venda é independente e não há loja física.</strong> O endereço acima serve só para contato, não é ponto de venda nem de retirada. O lugar para receber as meias é sempre combinado no WhatsApp.</p>
         {% else %}
           <p>O nome, o CPF ou CNPJ e o endereço de contato do vendedor aparecem aqui antes de a loja abrir para pedidos.</p>
         {% endif %}
@@ -53,7 +53,7 @@
         <h2>Entrega em mãos</h2>
         <p><strong>Não há envio por Correios, transportadora, motoboy ou qualquer tipo de frete.</strong> Existem duas formas de receber:</p>
         <ul>
-          <li>você busca as meias com o vendedor; ou</li>
+          <li>você busca as meias com o vendedor, no lugar que ele combinar com você; ou</li>
           <li>o vendedor leva até um lugar combinado com você.</li>
         </ul>
         <p>Isso acontece só em {{ store_city }} ou onde o vendedor estiver no dia. Lugar, dia e horário são combinados no WhatsApp e valem quando os dois confirmam na conversa.</p>

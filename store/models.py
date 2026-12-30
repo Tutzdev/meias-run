@@ -3,6 +3,7 @@ from django.core.validators import RegexValidator
 from django.db import models
 
 SETTINGS_ID = 1
+CPF_DIGITS = 11
 
 whatsapp_number_validator = RegexValidator(
     regex=r"^55\d{10,11}$",
@@ -22,6 +23,11 @@ class StoreSettings(models.Model):
 
     def __str__(self) -> str:
         return "Configurações da loja"
+
+    @property
+    def document_label(self) -> str:
+        digits = sum(character.isdigit() for character in self.seller_document)
+        return "CPF" if digits == CPF_DIGITS else "CNPJ"
 
     @classmethod
     def load(cls) -> "StoreSettings":
