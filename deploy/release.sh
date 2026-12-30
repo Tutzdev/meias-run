@@ -95,6 +95,9 @@ build() {
 
   chown -R root:root "$RELEASE"
   chmod -R go-w "$RELEASE"
+
+  # O build pode ter deixado um link com estes nomes, e o touch do root escreveria no destino dele.
+  rm -rf -- "$RELEASE/.built" "$RELEASE/.live"
   touch "$RELEASE/.built"
 }
 
@@ -153,7 +156,7 @@ main() {
   # Se o SSH cair no meio, a troca de versão ainda termina ou volta.
   trap '' HUP PIPE
 
-  exec 9> /run/lock/meiasrun-release.lock
+  exec 9> "$ROOT/release.lock"
   flock --nonblock 9 || die "another release is running"
 
   local source="${1:-}"

@@ -41,7 +41,8 @@ Set up once:
 1. Create a key only for this: `ssh-keygen -t ed25519 -N "" -C meiasrun-deploy -f meiasrun_deploy`.
 2. Copy `meiasrun_deploy.pub` to the server and run `setup-vps.sh --repository https://github.com/<owner>/<repo>.git --deploy-key meiasrun_deploy.pub`. The repository must be public. That key can only publish commits that are on `main`.
 3. In GitHub, create the environment `production` with the secrets `VPS_HOST`, `VPS_USER` (`meiasrun-deploy`), `VPS_SSH_KEY` (the private key) and `VPS_KNOWN_HOSTS` (the output of `ssh-keyscan -t ed25519 <server>`, compared with `/etc/ssh/ssh_host_ed25519_key.pub`).
-4. Delete the local copy of the private key.
+4. In the same environment, set **Deployment branches** to `main` only, so a workflow on another branch cannot use the key.
+5. Delete the local copy of the private key.
 
 To publish, open **Actions > Deploy > Run workflow** and leave the version empty. It needs a green CI on the latest commit, and creates the release `v1`, `v2` and so on. The one marked **Latest** is live.
 

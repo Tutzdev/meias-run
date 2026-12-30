@@ -17,13 +17,14 @@ from panel.services.orders import Tab, count_by_tab, orders_in, resolve_attentio
 
 ORDERS_PER_PAGE = 20
 SEARCH_MAX_LENGTH = 60
+NULL_CHARACTER = "\x00"
 STALE_ORDER = "Não deu para fazer isso, porque a situação do pedido mudou. Confira abaixo como ele está agora."
 
 
 @staff_required
 @require_GET
 def order_list(request: HttpRequest) -> HttpResponse:
-    search = request.GET.get("busca", "").strip()[:SEARCH_MAX_LENGTH]
+    search = request.GET.get("busca", "").replace(NULL_CHARACTER, "").strip()[:SEARCH_MAX_LENGTH]
     selected = request.GET.get("situacao")
     tab = Tab(selected) if selected in Tab.values else Tab.TO_RESOLVE
     orders = search_orders(search) if search else orders_in(tab)

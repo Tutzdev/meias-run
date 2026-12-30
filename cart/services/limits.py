@@ -15,6 +15,7 @@ class CartChange:
     variant: Variant
     wanted: int
     quantity: int
+    limited_by_order: bool = False
 
     @property
     def is_limited(self) -> bool:
@@ -22,7 +23,7 @@ class CartChange:
 
     @property
     def limited_by_stock(self) -> bool:
-        return self.is_limited and self.quantity < settings.ORDER_MAX_UNITS_PER_ITEM
+        return self.is_limited and not self.limited_by_order and self.quantity < settings.ORDER_MAX_UNITS_PER_ITEM
 
 
 def add_to_cart(cart: Cart, variant_id: int, quantity: int) -> CartChange:
@@ -48,10 +49,16 @@ def fit_to_stock(cart: Cart) -> list[CartChange]:
 
 
 def _apply(cart: Cart, variant: Variant, wanted: int) -> CartChange:
-    quantity = min(wanted, _limit(variant))
+    allowed = min(wanted, _limit(variant))
+    quantity = min(allowed, _room_for(cart, variant))
     cart.set_quantity(variant.id, quantity)
 
-    return CartChange(variant, wanted, quantity)
+    return CartChange(variant, wanted, quantity, limited_by_order=quantity < allowed)
+
+
+def _room_for(cart: Cart, variant: Variant) -> int:
+    others = sum(line.quantity for line in cart.lines() if line.variant != variant)
+    return max(settings.ORDER_MAX_UNITS - others, 0)
 
 
 def _limit(variant: Variant) -> int:

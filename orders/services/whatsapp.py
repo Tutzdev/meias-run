@@ -14,7 +14,8 @@ SIZE_LABELS = dict(Variant.Size.choices)
 
 def owner_link(order: Order) -> str:
     order_url = settings.SITE_URL + order.get_absolute_url()
-    text = f"Oi! Fiz um pedido no site da Meias Run.\n\n{describe_order(order)}\n\nAcompanhar o pedido: {order_url}"
+    details = describe_order(order, order.customer_note)
+    text = f"Oi! Fiz um pedido no site da Meias Run.\n\n{details}\n\nAcompanhar o pedido: {order_url}"
 
     return _link(StoreSettings.load().whatsapp_number, text)
 
@@ -34,7 +35,7 @@ def size_label(size: str) -> str:
     return SIZE_LABELS.get(size, size)
 
 
-def describe_order(order: Order) -> str:
+def describe_order(order: Order, note: str) -> str:
     sections = [
         f"*Pedido {order.code}*",
         *_describe_items(list(order.items.all())),
@@ -45,8 +46,8 @@ def describe_order(order: Order) -> str:
         _describe_payment(order),
     ]
 
-    if order.customer_note:
-        sections.append(f"Observação: {order.customer_note}")
+    if note:
+        sections.append(f"Observação: {note}")
 
     return "\n".join(sections)
 

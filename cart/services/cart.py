@@ -41,7 +41,8 @@ class Cart:
         else:
             quantities.pop(str(variant_id), None)
 
-        self._save(quantities)
+        if quantities != self._quantities:
+            self._save(quantities)
 
     def quantity_of(self, variant_id: int) -> int:
         return self._quantities.get(str(variant_id), 0)

@@ -37,4 +37,6 @@ def _notify_owner(order_id: UUID, title: str) -> None:
 
 def _message(order: Order) -> str:
     panel_url = settings.SITE_URL + reverse("panel:order_detail", args=[order.id])
-    return f"{describe_order(order)}\nWhatsApp: +{order.customer_phone}\n\nVer no painel: {panel_url}\n"
+    # Em uma linha só, a observação não consegue imitar o link do painel ou o aviso de pagamento.
+    note = " ".join(order.customer_note.split())
+    return f"{describe_order(order, note)}\nWhatsApp: +{order.customer_phone}\n\nVer no painel: {panel_url}\n"

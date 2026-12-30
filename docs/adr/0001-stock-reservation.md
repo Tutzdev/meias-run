@@ -20,7 +20,7 @@ Stock is a counter on `Variant`. Placing an order takes the stock and creates th
 
 ## Consequences
 
-- An unpaid order holds stock until its deadline. The limit per phone reduces abuse but does not stop someone who invents numbers; the proxy has to limit the request rate.
+- An unpaid order holds stock until its deadline. One order is capped at `ORDER_MAX_UNITS` pairs, a phone has a limit of unpaid orders and Nginx limits checkout requests. Someone with many addresses and invented numbers can still hold stock until the owner cancels.
 - If the expiry timer stops, stock stays held longer than promised. Nothing is oversold.
 - A paid order that never got its stock back keeps `reserved_until`, and cancelling it returns nothing. A dedicated boolean column would say this more clearly.
 - These rules are tested with real threads against PostgreSQL. SQLite can not run them.

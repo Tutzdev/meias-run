@@ -5,6 +5,8 @@ from django.db.models import Exists, OuterRef, QuerySet
 
 from catalog.models import Category, Colorway, Product, Variant
 
+NULL_CHARACTER = "\x00"
+
 
 @dataclass(frozen=True)
 class Filters:
@@ -29,7 +31,7 @@ class ProductCard:
 
 def parse_filters(category_slug: str, size: str) -> Filters:
     return Filters(
-        category=Category.objects.filter(slug=category_slug).first() if category_slug else None,
+        category=_find_category(category_slug),
         size=size if size in Variant.Size.values else None,
     )
 
@@ -37,6 +39,13 @@ def parse_filters(category_slug: str, size: str) -> Filters:
 def product_cards(filters: Filters = NO_FILTERS, limit: int | None = None) -> list[ProductCard]:
     products = _visible_products(filters)[:limit]
     return [_build_card(product, filters.size) for product in products]
+
+
+def _find_category(slug: str) -> Category | None:
+    if not slug or NULL_CHARACTER in slug:
+        return None
+
+    return Category.objects.filter(slug=slug).first()
 
 
 def filter_categories() -> QuerySet[Category]:
