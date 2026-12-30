@@ -1,0 +1,29 @@
+{% load panel_extras %}
+<li class="meia-linha{% if not product.is_active %} meia-escondida{% endif %}">
+  <a class="meia-ficha" href="{% url 'panel:product_edit' product.id %}">
+    <span class="miniatura">
+      {% with colorway=product.colorways.all.0 %}
+        {% if colorway.photo %}<img src="{{ colorway.photo.url }}" alt="" width="72" height="90" loading="lazy">{% elif colorway %}{% include "catalog/_sock.html" with uid="lista" %}{% endif %}
+      {% endwith %}
+    </span>
+    <span class="meia-texto">
+      <strong>{{ product.name }}</strong>
+      <span>{{ product.price|reais }}</span>
+      <span class="meia-editar">Editar</span>
+    </span>
+  </a>
+
+  <form class="meia-visivel" method="post" action="{% url 'panel:product_visibility' product.id %}" hx-post="{% url 'panel:product_visibility' product.id %}" hx-target="closest li" hx-swap="outerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="visible" value="{% if product.is_active %}0{% else %}1{% endif %}">
+    <button id="visivel-{{ product.id|stringformat:"d" }}" class="chave-botao" role="switch" aria-checked="{{ product.is_active|yesno:"true,false" }}" aria-label="{{ product.name }} aparece no site">
+      <span class="chave-trilho"></span>
+      <span aria-hidden="true">{% if product.is_active %}No site{% else %}Escondida{% endif %}</span>
+    </button>
+  </form>
+
+  <details class="meia-estoque" hx-get="{% url 'panel:product_stock' product.id %}" hx-trigger="toggle once" hx-target="find .estoque">
+    <summary>{% include "panel/_total_stock.html" with total=product.total_stock %} <span class="meia-mudar">Mudar estoque</span></summary>
+    <div class="estoque"></div>
+  </details>
+</li>

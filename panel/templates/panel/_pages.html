@@ -1,0 +1,7 @@
+{% if page.has_other_pages %}
+  <nav class="paginas" aria-label="Páginas">
+    {% if page.has_previous %}<a class="botao botao-linha" href="{% querystring pagina=page.previous_page_number %}">Anteriores</a>{% endif %}
+    <span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="botao botao-linha" href="{% querystring pagina=page.next_page_number %}">Próximos</a>{% endif %}
+  </nav>
+{% endif %}

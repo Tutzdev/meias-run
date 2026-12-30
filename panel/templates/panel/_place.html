@@ -1,0 +1,1 @@
+{% if order.fulfillment == "pickup" %}O cliente vem buscar{% else %}Você entrega{% if order.meeting_point %} em {{ order.meeting_point }}{% endif %}{% endif %}{% if order.location_note %}, {{ order.location_note }}{% endif %}

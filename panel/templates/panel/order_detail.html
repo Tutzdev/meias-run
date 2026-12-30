@@ -1,0 +1,107 @@
+{% extends "panel/base.html" %}
+{% load panel_extras %}
+{% block title %}Pedido {{ order.code }}{% endblock %}
+{% block content %}
+  <a class="voltar" href="{% url 'panel:orders' %}">Voltar para os pedidos</a>
+  <header class="detalhe-topo">
+    <h1>Pedido {{ order.code }}</h1>
+    {% include "panel/_payment_tag.html" %}
+  </header>
+
+  {% if order.needs_attention %}
+    <section class="atencao" aria-labelledby="atencao">
+      <h2 id="atencao">Precisa da sua atenção</h2>
+      <p>{{ order.attention_reason|default:"Confira este pedido com o cliente." }}</p>
+      {% url 'panel:order_resolve' order.id as action %}
+      {% include "panel/_action.html" with button="Já resolvi" %}
+    </section>
+  {% endif %}
+
+  <div class="detalhe">
+    <section class="detalhe-acoes" aria-label="O que fazer">
+      <p><strong>{{ order.customer_name }}</strong>{% if order.customer_phone %}<br>{{ order.customer_phone|phone }}{% endif %}</p>
+      {% if customer_link %}<a class="botao botao-principal" href="{{ customer_link }}" target="_blank" rel="noopener">Chamar no WhatsApp</a>{% endif %}
+
+      {% if can_confirm %}
+        {% url 'panel:order_confirm' order.id as action %}
+        {% include "panel/_action.html" with button="Já combinei a entrega" %}
+        <p class="ajuda">Sem isso, a reserva acaba em {{ order.reserved_until|date:"d/m, H:i" }} e as meias voltam para o estoque.</p>
+      {% endif %}
+
+      {% if can_mark_paid %}
+        {% url 'panel:order_paid' order.id as action %}
+        {% include "panel/_action.html" with button="Marcar como pago" %}
+        {% if not can_cancel %}<p class="ajuda">Só marque se o cliente pagou. As meias são separadas de novo, se ainda houver no estoque.</p>{% endif %}
+      {% endif %}
+
+      {% if can_mark_delivered %}
+        {% url 'panel:order_delivered' order.id as action %}
+        {% if order.paid_at %}
+          {% include "panel/_action.html" with button="Marcar como entregue" %}
+        {% else %}
+          {% include "panel/_action.html" with button="Marcar como entregue e pago" %}
+        {% endif %}
+      {% endif %}
+
+      {% if can_cancel %}
+        {% url 'panel:order_cancel' order.id as action %}
+        {% if order.paid_at %}
+          {% include "panel/_confirm.html" with label="Cancelar pedido" button="Sim, cancelar o pedido" explanation="As meias separadas voltam para o estoque. O dinheiro não volta sozinho: a devolução para o cliente é com você." %}
+        {% else %}
+          {% include "panel/_confirm.html" with label="Cancelar pedido" button="Sim, cancelar o pedido" explanation="As meias separadas voltam para o estoque." %}
+        {% endif %}
+      {% endif %}
+
+      {% if can_anonymize %}
+        {% url 'panel:order_anonymize' order.id as action %}
+        {% include "panel/_confirm.html" with label="Apagar dados do cliente" button="Sim, apagar os dados" explanation="Use quando o cliente pedir. Nome, telefone, lugar e observação somem de vez. As meias e o valor continuam guardados." %}
+      {% endif %}
+    </section>
+
+    <div class="detalhe-dados">
+      <section aria-labelledby="itens">
+        <h2 id="itens">Meias</h2>
+        <ul class="itens">
+          {% for item in order.items.all %}
+            <li>
+              <span><strong>{{ item.quantity }}x {{ item.product_name }}</strong><br>{{ item.color_name }}, <span class="whitespace-nowrap">tamanho {{ item.size }}</span></span>
+              <span>{{ item.subtotal|reais }}</span>
+            </li>
+          {% endfor %}
+          <li><span>Total</span><strong>{{ order.total|reais }}</strong></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="entrega">
+        <h2 id="entrega">Entrega e pagamento</h2>
+        <p>{% include "panel/_place.html" %}</p>
+        {% if order.meeting_point.details %}<p class="ajuda">{{ order.meeting_point.details }}</p>{% endif %}
+        <p>{% if order.payment_method == "online" %}Pagamento pelo site{% else %}Pagamento combinado direto com você{% endif %}</p>
+        {% if order.customer_note %}<blockquote>{{ order.customer_note }}</blockquote>{% endif %}
+      </section>
+
+      {% if order.payments.all %}
+        <section aria-labelledby="pagamentos">
+          <h2 id="pagamentos">Pagamentos pelo site</h2>
+          <ul class="itens">
+            {% for payment in order.payments.all %}
+              <li>
+                <span><strong>{{ payment.get_status_display }}</strong><br>{{ payment.created_at|date:"d/m, H:i" }}<br><span class="ajuda">Mercado Pago nº {{ payment.provider_payment_id }}</span></span>
+                <span>{{ payment.amount|reais }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      <section aria-labelledby="historico">
+        <h2 id="historico">Histórico</h2>
+        <ol class="historico">
+          {% for event in events %}
+            <li>{{ event.label }}{% if event.moment %} <time class="ajuda" datetime="{{ event.moment|date:'c' }}">{{ event.moment|date:"d/m/Y, H:i" }}</time>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+  </div>
+{% endblock %}

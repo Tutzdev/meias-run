@@ -1,0 +1,8 @@
+<details class="confirma">
+  <summary>{{ label }}</summary>
+  <form method="post" action="{{ action }}">
+    {% csrf_token %}
+    {% if explanation %}<p>{{ explanation }}</p>{% endif %}
+    <button class="botao botao-perigo">{{ button }}</button>
+  </form>
+</details>

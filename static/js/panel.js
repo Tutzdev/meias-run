@@ -1,0 +1,129 @@
+const MAX_SIDE = 1600;
+const JPEG_QUALITY = 0.9;
+
+async function shrinkJpeg(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = MAX_SIDE / Math.max(bitmap.width, bitmap.height);
+
+  if (scale >= 1) {
+    return file;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
+  return new File([blob], file.name, { type: "image/jpeg" });
+}
+
+async function lightenUpload(input) {
+  const [file] = input.files;
+
+  if (file?.type !== "image/jpeg") {
+    return;
+  }
+
+  try {
+    const lighter = await shrinkJpeg(file);
+
+    if (input.files[0] === file) {
+      const transfer = new DataTransfer();
+      transfer.items.add(lighter);
+      input.files = transfer.files;
+    }
+  } catch {
+    return;
+  }
+}
+
+function showPhoto(card, source) {
+  const photo = card.querySelector(".cartela-foto");
+  photo.dataset.saved ??= photo.getAttribute("src") ?? "";
+  photo.hidden = !source;
+
+  if (source) {
+    photo.src = source;
+  }
+}
+
+function pickPhoto(input) {
+  const card = input.closest(".cartela");
+  const removal = card.querySelector("[data-tirar-foto]");
+  const [file] = input.files;
+
+  if (!file) {
+    return;
+  }
+
+  if (removal) {
+    removal.checked = false;
+  }
+
+  showPhoto(card, URL.createObjectURL(file));
+  lightenUpload(input);
+}
+
+function togglePhotoRemoval(checkbox) {
+  const card = checkbox.closest(".cartela");
+  const input = card.querySelector("[data-foto]");
+
+  if (checkbox.checked) {
+    input.value = "";
+    showPhoto(card, "");
+    return;
+  }
+
+  showPhoto(card, card.querySelector(".cartela-foto").dataset.saved);
+}
+
+function step(button) {
+  const input = button.parentElement.querySelector("input[type=number]");
+  const next = Number(input.value) + Number(button.dataset.passo);
+  input.value = Math.min(Math.max(next, Number(input.min)), Number(input.max));
+}
+
+function setSending(form, isSending) {
+  for (const button of form.querySelectorAll("button:not([type=button])")) {
+    button.disabled = isSending;
+  }
+}
+
+document.addEventListener("change", ({ target }) => {
+  if (target.matches("[data-foto]")) {
+    pickPhoto(target);
+  } else if (target.matches("[data-tirar-foto]")) {
+    togglePhotoRemoval(target);
+  }
+});
+
+document.addEventListener("click", ({ target }) => {
+  const button = target.closest("[data-passo]");
+
+  if (button) {
+    step(button);
+  }
+});
+
+document.addEventListener("submit", ({ target }) => setSending(target, true));
+
+document.addEventListener("htmx:afterRequest", ({ detail }) => {
+  if (detail.elt.matches("form")) {
+    setSending(detail.elt, false);
+  }
+});
+
+document.addEventListener("htmx:afterSettle", ({ detail }) => {
+  if (detail.target.id === "cores") {
+    detail.target.lastElementChild.querySelector("input[type=text]").focus();
+  }
+});
+
+window.addEventListener("pageswap", ({ viewTransition }) => viewTransition?.skipTransition());
+
+window.addEventListener("pageshow", () => {
+  for (const form of document.forms) {
+    setSending(form, false);
+  }
+});

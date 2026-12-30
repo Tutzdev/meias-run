@@ -1,0 +1,51 @@
+{% extends "panel/base.html" %}
+{% block title %}{% if product.pk %}Editar meia{% else %}Nova meia{% endif %}{% endblock %}
+{% block content %}
+  <a class="voltar" href="{% url 'panel:products' %}">Voltar para as meias</a>
+  <h1>{% if product.pk %}Editar meia{% else %}Nova meia{% endif %}</h1>
+
+  <form class="editor" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {{ colorways.management_form }}
+
+    {% if form.is_bound %}
+      <div class="recado recado-error" role="alert">
+        {% if form.non_field_errors or colorways.non_form_errors %}
+          {{ form.non_field_errors }}{{ colorways.non_form_errors }}
+        {% else %}
+          <p>Ainda não foi salva. Confira o que está em vermelho.</p>
+        {% endif %}
+        {% if must_pick_photos_again %}<p>Escolha as fotos novas outra vez antes de salvar.</p>{% endif %}
+      </div>
+    {% endif %}
+
+    <section class="editor-dados" aria-label="Dados da meia">
+      {% include "panel/_field.html" with field=form.name %}
+      {% include "panel/_field.html" with field=form.price %}
+      <div class="categoria">
+        {% include "panel/_field.html" with field=form.category %}
+        <div class="categoria-nova">{% include "panel/_field.html" with field=form.new_category %}</div>
+      </div>
+      {% include "panel/_field.html" with field=form.description %}
+      {% include "panel/_field.html" with field=form.composition %}
+      {% include "panel/_switch.html" with field=form.is_active %}
+      {% include "panel/_switch.html" with field=form.is_featured %}
+    </section>
+
+    <section class="editor-cores" aria-labelledby="titulo-cores">
+      <h2 id="titulo-cores">Cores e estoque</h2>
+      <p class="ajuda">Deixe vazio o tamanho que você não vende. Coloque 0 no que acabou.{% if reserved %} Conte só o que está livre: as meias em pedidos já foram descontadas.{% endif %}</p>
+      <ul class="cartelas" id="cores">
+        {% for colorway_form in colorways %}{% include "panel/_colorway.html" with form=colorway_form %}{% endfor %}
+      </ul>
+      {% include "panel/_add_colorway.html" %}
+    </section>
+
+    <div class="salvar"><button class="botao botao-principal">Salvar meia</button></div>
+  </form>
+
+  {% if product.pk %}
+    {% url 'panel:product_delete' product.pk as action %}
+    {% include "panel/_confirm.html" with label="Apagar esta meia" button="Sim, apagar para sempre" explanation="A meia, as cores e as fotos somem de vez. Os pedidos antigos continuam guardados. Se ela só acabou, prefira desligar “Aparece no site”." %}
+  {% endif %}
+{% endblock %}

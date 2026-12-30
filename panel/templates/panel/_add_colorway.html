@@ -1,0 +1,7 @@
+<div id="mais-cor"{% if oob %} hx-swap-oob="true"{% endif %}>
+  {% if can_add %}
+    <button type="button" class="botao botao-linha" hx-get="{% url 'panel:colorway_row' %}" hx-include="#id_cores-TOTAL_FORMS" hx-target="#cores" hx-swap="beforeend" hx-disabled-elt="this">Colocar outra cor</button>
+  {% else %}
+    <p class="ajuda">Esta meia já tem o máximo de cores.</p>
+  {% endif %}
+</div>

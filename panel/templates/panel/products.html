@@ -1,0 +1,18 @@
+{% extends "panel/base.html" %}
+{% block title %}Meias{% endblock %}
+{% block content %}
+  <header class="detalhe-topo">
+    <h1>Meias</h1>
+    <a class="botao botao-principal" href="{% url 'panel:product_create' %}">Nova meia</a>
+  </header>
+
+  <ul class="meias">
+    {% for product in page %}
+      {% include "panel/_product_row.html" %}
+    {% empty %}
+      <li class="sem-nada">Nenhuma meia ainda. Toque em “Nova meia” para colocar a primeira no site.</li>
+    {% endfor %}
+  </ul>
+
+  {% include "panel/_pages.html" %}
+{% endblock %}

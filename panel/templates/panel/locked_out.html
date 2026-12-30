@@ -1,0 +1,9 @@
+{% extends "panel/base.html" %}
+{% block title %}Espere um pouco{% endblock %}
+{% block content %}
+  <div class="porta">
+    <h1>Espere um pouco</h1>
+    <p>A senha foi errada muitas vezes. Por segurança, a entrada fica fechada por 15 minutos.</p>
+    <a class="botao botao-linha" href="{% url 'panel:login' %}">Tentar de novo</a>
+  </div>
+{% endblock %}

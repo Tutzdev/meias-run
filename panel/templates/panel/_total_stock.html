@@ -1,0 +1,1 @@
+<span id="total-{{ product.id|stringformat:"d" }}"{% if oob %} hx-swap-oob="true"{% endif %} class="meia-total{% if not total %} meia-acabou{% endif %}">{% if total %}{{ total }} {{ total|pluralize:"par,pares" }}{% else %}Acabou{% endif %}</span>

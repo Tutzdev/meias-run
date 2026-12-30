@@ -1,0 +1,13 @@
+{% extends "panel/base.html" %}
+{% block title %}Entrar no painel{% endblock %}
+{% block content %}
+  <form class="porta" method="post">
+    {% csrf_token %}
+    <h1>Painel da loja</h1>
+    {% if form.non_field_errors %}<p class="recado recado-error" role="alert">Usuário ou senha não conferem. Tente de novo.</p>{% endif %}
+    {% include "panel/_field.html" with field=form.username %}
+    {% include "panel/_field.html" with field=form.password %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="botao botao-principal">Entrar</button>
+  </form>
+{% endblock %}

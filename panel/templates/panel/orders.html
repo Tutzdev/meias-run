@@ -1,0 +1,37 @@
+{% extends "panel/base.html" %}
+{% block title %}Pedidos{% endblock %}
+{% block content %}
+  <h1>Pedidos</h1>
+
+  <form class="busca" role="search">
+    <label class="sr-only" for="busca">Buscar pedido</label>
+    <input id="busca" type="search" name="busca" value="{{ search }}" placeholder="Nome, código, fone" maxlength="60">
+    <button class="botao botao-linha">Buscar</button>
+  </form>
+
+  <nav class="situacoes" aria-label="Situação dos pedidos">
+    {% for tab, count in tabs %}
+      <a href="?situacao={{ tab.value }}"{% if tab == selected_tab %} aria-current="true"{% endif %}>{{ tab.label }} <span>{{ count }}</span></a>
+    {% endfor %}
+  </nav>
+
+  {% if search %}<h2 class="resultado">Busca por “{{ search }}”</h2>{% endif %}
+
+  <ul class="pedidos">
+    {% for order in page %}
+      <li>{% include "panel/_order_card.html" %}</li>
+    {% empty %}
+      <li class="sem-nada">
+        {% if search %}
+          Nenhum pedido encontrado. Confira o código, ou tente só o primeiro nome.
+        {% elif selected_tab == "resolver" %}
+          Nenhum pedido para resolver agora.
+        {% else %}
+          Nenhum pedido aqui.
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% include "panel/_pages.html" %}
+{% endblock %}

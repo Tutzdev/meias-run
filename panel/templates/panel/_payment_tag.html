@@ -1,0 +1,1 @@
+{% if order.status == "cancelled" or order.status == "expired" %}<span class="etiqueta">{{ order.get_status_display }}</span>{% elif order.status == "delivered" %}<span class="etiqueta etiqueta-pago">Entregue</span>{% elif order.paid_at %}<span class="etiqueta etiqueta-pago">Pago</span>{% else %}<span class="etiqueta etiqueta-pendente">Não pago</span>{% endif %}

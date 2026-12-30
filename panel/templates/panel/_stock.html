@@ -1,0 +1,27 @@
+{% load panel_extras %}
+<form method="post" action="{% url 'panel:product_stock' product.id %}" hx-post="{% url 'panel:product_stock' product.id %}" hx-target="closest .estoque">
+  {% csrf_token %}
+  {% if saved %}
+    <p class="recado recado-success" role="status">Estoque salvo.</p>
+    {% for surprise in surprises %}<p class="recado recado-warning" role="status">{{ surprise }}</p>{% endfor %}
+  {% endif %}
+
+  {% for row in form.rows %}
+    {% ifchanged row.variant.colorway_id %}<h3>{{ row.variant.colorway.name }}</h3>{% endifchanged %}
+    <div class="contador">
+      <label for="{{ row.stock.id_for_label }}">{{ row.label }}{% with units=reserved|get:row.variant.id %}{% if units %} <span class="ajuda">mais {{ units }} em pedidos</span>{% endif %}{% endwith %}</label>
+      <span class="contador-conta">
+        <button type="button" data-passo="-1" aria-label="Tirar um">−</button>
+        {{ row.stock }}{{ row.shown }}
+        <button type="button" data-passo="1" aria-label="Pôr mais um">+</button>
+      </span>
+      {{ row.stock.errors }}
+    </div>
+  {% empty %}
+    <p>Esta meia ainda não tem tamanhos. Toque em “Editar” para colocar.</p>
+  {% endfor %}
+
+  {% if reserved %}<p class="ajuda">Conte só o que está livre para vender. As meias em pedidos já foram descontadas.</p>{% endif %}
+  <button class="botao botao-principal">Salvar estoque</button>
+</form>
+{% if saved %}{% include "panel/_total_stock.html" with total=total_stock oob=True %}{% endif %}

@@ -1,0 +1,57 @@
+{% load panel_extras %}
+<li class="cartela">
+  {{ form.id }}
+  <div class="cartela-corpo">
+    {{ form.non_field_errors }}
+    <div class="campo">
+      <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+      {{ form.name }}
+      {{ form.name.errors }}
+    </div>
+
+    <fieldset class="cartela-visual" hx-get="{% url 'panel:sock_preview' %}" hx-trigger="input delay:150ms" hx-include="this" hx-vals='{"prefix": "{{ form.prefix }}"}' hx-target="find .cartela-desenho" hx-sync="this:replace">
+      <legend class="sr-only">Desenho da meia</legend>
+      <div class="cartela-previa">
+        <img class="cartela-foto" {% if form.initial.photo %}src="{{ form.initial.photo.url }}"{% else %}hidden{% endif %} alt="Foto desta cor">
+        <div class="cartela-desenho">{% include "catalog/_sock.html" with colorway=form.preview uid=form.prefix %}</div>
+      </div>
+      <div class="cartela-tintas">
+        <label class="tinta">{{ form.base_color }}<span>{{ form.base_color.label }}</span></label>
+        <label class="tinta">{{ form.accent_color }}<span>{{ form.accent_color.label }}</span></label>
+      </div>
+      <div class="campo col-span-2"><label for="{{ form.pattern.id_for_label }}">{{ form.pattern.label }}</label>{{ form.pattern }}{{ form.pattern.errors }}</div>
+      <div class="campo col-span-2"><label for="{{ form.height.id_for_label }}">{{ form.height.label }}</label>{{ form.height }}{{ form.height.errors }}</div>
+    </fieldset>
+
+    <div class="cartela-arquivo">
+      <label class="botao botao-linha">
+        {% if form.initial.photo %}Trocar foto{% else %}Escolher foto{% endif %}
+        <input class="sr-only" type="file" name="{{ form.photo.html_name }}" accept="image/jpeg,image/png,image/webp" data-foto>
+      </label>
+      {% if form.initial.photo %}
+        <label class="marca"><input type="checkbox" name="{{ form.photo.html_name }}-clear" data-tirar-foto> Tirar a foto</label>
+      {% else %}
+        <p class="ajuda">Sem foto, o site mostra o desenho.</p>
+      {% endif %}
+      {{ form.photo.errors }}
+    </div>
+
+    <fieldset class="grade">
+      <legend>Quantos pares você tem</legend>
+      {% for row in form.size_rows %}
+        <div class="grade-tamanho">
+          <label for="{{ row.stock.id_for_label }}">{{ row.label }}</label>
+          {{ row.stock }}{{ row.shown }}
+          {% if row.variant %}{% with units=reserved|get:row.variant.id %}{% if units %}<span class="ajuda">mais {{ units }} em pedidos</span>{% endif %}{% endwith %}{% endif %}
+          {{ row.stock.errors }}
+        </div>
+      {% endfor %}
+    </fieldset>
+  </div>
+
+  <label class="cartela-tirar">
+    {{ form.DELETE }}
+    <span class="cartela-fica">Tirar esta cor</span>
+    <span class="cartela-sai">Esta cor sai quando você salvar. Toque para desfazer.</span>
+  </label>
+</li>

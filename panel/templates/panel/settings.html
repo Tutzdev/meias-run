@@ -1,0 +1,75 @@
+{% extends "panel/base.html" %}
+{% block title %}Loja{% endblock %}
+{% block content %}
+  <h1>Loja</h1>
+
+  <section class="loja-estado{% if store.accepting_orders %} loja-estado-aberta{% endif %}" aria-labelledby="abertura">
+    <h2 id="abertura">{% if store.accepting_orders %}A loja está aberta{% else %}A loja está fechada{% endif %}</h2>
+    {% if store.accepting_orders %}
+      <p>Qualquer pessoa pode comprar no site, e os pedidos chegam no seu WhatsApp.</p>
+    {% else %}
+      <p>As pessoas veem as meias, mas não conseguem comprar.</p>
+      {% if missing %}<p><strong>Para abrir, falta preencher:</strong> {{ missing|join:", " }}.</p>{% endif %}
+    {% endif %}
+    <form method="post" action="{% url 'panel:shop_opening' %}">
+      {% csrf_token %}
+      <input type="hidden" name="open" value="{% if store.accepting_orders %}0{% else %}1{% endif %}">
+      <button class="botao {% if store.accepting_orders %}botao-linha{% else %}botao-principal{% endif %}">{% if store.accepting_orders %}Fechar a loja{% else %}Abrir a loja{% endif %}</button>
+    </form>
+  </section>
+
+  <form class="editor-dados" method="post" action="{% url 'panel:settings' %}" novalidate>
+    {% csrf_token %}
+    {% if form.is_bound %}<div class="recado recado-error" role="alert">{% if form.non_field_errors %}{{ form.non_field_errors }}{% else %}<p>Ainda não foi salvo. Confira o que está em vermelho.</p>{% endif %}</div>{% endif %}
+    <h2>Contato e aviso</h2>
+    {% include "panel/_field.html" with field=form.whatsapp_number %}
+    {% include "panel/_field.html" with field=form.notice %}
+
+    <h2>Quem vende</h2>
+    <p class="ajuda">A lei brasileira pede que toda loja na internet mostre quem vende. Estes dados ficam visíveis no site.</p>
+    {% include "panel/_field.html" with field=form.seller_name %}
+    {% include "panel/_field.html" with field=form.seller_document %}
+    {% include "panel/_field.html" with field=form.seller_address %}
+    {% include "panel/_field.html" with field=form.seller_email %}
+    <button class="botao botao-principal">Salvar dados</button>
+  </form>
+
+  <section class="lugares" aria-labelledby="lugares">
+    <h2 id="lugares">Lugares de entrega</h2>
+    <p class="ajuda">Os lugares onde você costuma encontrar os clientes. Eles podem escolher um ao fazer o pedido.</p>
+    <ul>
+      {% for point_form in point_forms %}
+        <li>
+          <details{% if point_form.is_bound %} open{% endif %}>
+            <summary>
+              <span><strong>{{ point_form.initial.name }}</strong>{% if point_form.initial.details %}<span class="ajuda">{{ point_form.initial.details }}</span>{% endif %}</span>
+              {% if not point_form.initial.is_active %}<span class="etiqueta">Escondido</span>{% endif %}
+            </summary>
+            <form method="post" action="{% url 'panel:point_edit' point_form.instance.pk %}">
+              {% csrf_token %}
+              {% include "panel/_point_fields.html" with form=point_form %}
+            </form>
+            {% url 'panel:point_delete' point_form.instance.pk as action %}
+            {% include "panel/_confirm.html" with label="Apagar lugar" button="Sim, apagar" %}
+          </details>
+        </li>
+      {% endfor %}
+      <li>
+        <details{% if new_point.is_bound %} open{% endif %}>
+          <summary><strong>Colocar um lugar novo</strong></summary>
+          <form method="post" action="{% url 'panel:point_create' %}">
+            {% csrf_token %}
+            {% include "panel/_point_fields.html" with form=new_point %}
+          </form>
+        </details>
+      </li>
+    </ul>
+  </section>
+
+  <section class="conta" aria-labelledby="conta">
+    <h2 id="conta">Sua conta</h2>
+    <a class="botao botao-linha" href="{% url 'panel:password' %}">Trocar senha</a>
+    {% url 'panel:logout' as action %}
+    {% include "panel/_action.html" with button="Sair do painel" %}
+  </section>
+{% endblock %}

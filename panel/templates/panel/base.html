@@ -1,0 +1,39 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block scripts %}<script src="{% static 'js/panel.js' %}" type="module"></script>{% endblock %}
+{% block body %}
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <div class="painel">
+    <header class="painel-topo">
+      <a class="painel-marca" href="{% url 'panel:orders' %}"><img src="{% static 'brand/logo.svg' %}" alt="Meias Run, painel" width="138" height="20"></a>
+      {% if user.is_staff %}
+        {% with page=request.resolver_match.url_name|default:"" %}
+          <nav class="painel-abas" aria-label="Painel">
+            <a href="{% url 'panel:orders' %}"{% if page|slice:":5" == "order" %} aria-current="page"{% endif %}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8"/></svg>
+              Pedidos
+            </a>
+            <a href="{% url 'panel:products' %}"{% if page|slice:":7" == "product" %} aria-current="page"{% endif %}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7v9l5.5 3.8a3 3 0 0 1-3.4 5L8.300 16.200A3 3 0 0 1 7 13.700V3Zm0 4h7"/></svg>
+              Meias
+            </a>
+            <a href="{% url 'panel:settings' %}"{% if page == "settings" or page == "password" or page|slice:":5" == "point" %} aria-current="page"{% endif %}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9M3 8.500 5 4h14l2 4.500a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM10 20v-5h4v5"/></svg>
+              Loja
+            </a>
+          </nav>
+        {% endwith %}
+      {% endif %}
+    </header>
+
+    <main id="conteudo" class="painel-conteudo" tabindex="-1">
+      {% if messages %}
+        <ul class="recados" role="status">
+          {% for message in messages %}<li class="recado recado-{{ message.level_tag }}">{{ message }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}

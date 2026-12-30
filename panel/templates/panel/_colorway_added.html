@@ -1,0 +1,3 @@
+{% include "panel/_colorway.html" %}
+<input type="hidden" name="cores-TOTAL_FORMS" id="id_cores-TOTAL_FORMS" value="{{ total_forms }}" hx-swap-oob="true">
+{% if not can_add %}{% include "panel/_add_colorway.html" with oob=True %}{% endif %}
