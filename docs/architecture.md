@@ -16,6 +16,8 @@ Views only translate HTTP. Business rules live in `<app>/services/`. Dependencie
 
 `panel -> payments -> orders -> cart -> catalog -> store`
 
+The informative pages in `store/views.py` sit at the edge and may read from any module; `store/models.py` depends on nothing.
+
 `orders` never imports `payments`: the checkout redirects to `payments:start`, and `payments` calls the order lifecycle.
 
 ## How a sale works
