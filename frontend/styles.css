@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@import "./storefront.css";
+@import "./checkout.css";
+@import "./panel.css";
+@import "./pages.css";
+@source "../*/templates/**/*.html";
+@source "../static/js/*.js";
+@source "../*/forms.py";
+
+@font-face {
+  font-family: "Anybody";
+  src: url("../fonts/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme {
+  --color-pista: #1f3fd6;
+  --color-pista-escura: #1630a8;
+  --color-tinta: #121c4a;
+  --color-suave: #525c86;
+  --color-algodao: #ffffff;
+  --color-mescla: #e8ebf3;
+  --color-linha: #c9d0e3;
+  --color-listra: #ffc83d;
+  --color-certo: #0b7a4b;
+  --color-erro: #c0243c;
+
+  --font-display: "Anybody", "Arial Narrow", sans-serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+
+  --ease-elastico: cubic-bezier(0.22, 1.35, 0.36, 1);
+  --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-algodao text-tinta font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    font-stretch: 110%;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-listra);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-tinta);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .pagina {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .botao {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-base font-semibold;
+    transition:
+      background-color 160ms,
+      transform 160ms var(--ease-saida);
+  }
+
+  .botao:active {
+    transform: scale(0.97);
+  }
+
+  .botao:disabled {
+    @apply bg-mescla text-suave cursor-not-allowed;
+  }
+
+  .botao-principal {
+    @apply bg-pista text-algodao hover:bg-pista-escura;
+  }
+
+  .botao-claro {
+    @apply bg-listra text-tinta;
+  }
+
+  .botao-linha {
+    @apply border-tinta text-tinta hover:bg-mescla border-2;
+  }
+
+  .campo {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .campo label,
+  .campo legend {
+    @apply text-sm font-semibold;
+  }
+
+  .campo input:not([type="radio"], [type="checkbox"], [type="color"]),
+  .campo select,
+  .campo textarea {
+    @apply border-linha bg-algodao min-h-12 w-full rounded-lg border-2 px-3.5 py-2 text-base;
+  }
+
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
+    @apply border-pista;
+  }
+
+  .campo .errorlist,
+  .erro {
+    @apply text-erro text-sm font-medium;
+  }
+
+  .ajuda {
+    @apply text-suave text-sm;
+  }
+}

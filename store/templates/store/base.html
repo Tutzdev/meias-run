@@ -1,0 +1,23 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Meias Run{% endblock %}</title>
+    <meta name="description" content="{% block description %}Meias com entrega combinada em {{ store_city }}.{% endblock %}">
+    {% if not store.accepting_orders %}<meta name="robots" content="noindex">{% endif %}
+    {% block meta %}{% endblock %}
+    <link rel="icon" href="{% static 'brand/favicon.svg' %}" type="image/svg+xml">
+    <link rel="preload" href="{% static 'fonts/anybody.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script src="{% static 'js/htmx.min.js' %}" defer></script>
+    <script src="{% static 'js/app.js' %}" type="module"></script>
+  </head>
+  <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+    {% block body %}
+      {% include "store/_header.html" %}
+      <main id="conteudo">{% block content %}{% endblock %}</main>
+      {% include "store/_footer.html" %}
+    {% endblock %}
+  </body>
+</html>

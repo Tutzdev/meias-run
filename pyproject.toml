@@ -1,0 +1,19 @@
+[project]
+name = "meias-run"
+version = "1.0.0"
+description = "Local sock store: stock reservation, Mercado Pago checkout and hand-off to the owner on WhatsApp."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings_test"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
