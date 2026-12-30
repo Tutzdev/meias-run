@@ -1,0 +1,7 @@
+User-agent: *
+{% if store.accepting_orders %}Disallow: /painel/
+Disallow: /carrinho/
+Disallow: /pedido/
+Disallow: /pagamento/
+
+Sitemap: {{ site_url }}{% url "store:sitemap" %}{% else %}Disallow: /{% endif %}

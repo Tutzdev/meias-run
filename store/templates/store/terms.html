@@ -1,0 +1,122 @@
+{% extends "store/base.html" %}
+
+{% block title %}Termos de uso | Meias Run{% endblock %}
+{% block description %}Como funcionam o pedido, a entrega em mãos, o pagamento e a devolução na Meias Run.{% endblock %}
+
+{% block content %}
+  <article class="pagina legal">
+    <header class="legal-topo">
+      <h1>Termos de uso</h1>
+      <p class="ajuda">Atualizados em {{ updated_on|date:"j \d\e F \d\e Y"|lower }}</p>
+      <p class="legal-resumo">A entrega é sempre em mãos e combinada no WhatsApp. Não enviamos por Correios, transportadora ou qualquer tipo de frete.</p>
+    </header>
+
+    <nav class="legal-indice" aria-label="Assuntos dos termos">
+      <ul>
+        <li><a href="#vendedor">Quem vende</a></li>
+        <li><a href="#site">O que o site faz</a></li>
+        <li><a href="#entrega">Entrega em mãos</a></li>
+        <li><a href="#pedido">Pedido e reserva</a></li>
+        <li><a href="#pagamento">Preço e pagamento</a></li>
+        <li><a href="#encontro">Se alguém não puder ir</a></li>
+        <li><a href="#cancelamento">Cancelamento</a></li>
+        <li><a href="#desistencia">Desistência em 7 dias</a></li>
+        <li><a href="#defeito">Meia com defeito</a></li>
+        <li><a href="#dados">Seus dados</a></li>
+        <li><a href="#lei">Lei e reclamações</a></li>
+      </ul>
+    </nav>
+
+    <div class="legal-texto">
+      <section id="vendedor">
+        <h2>Quem vende</h2>
+        {% if store.seller_name and store.seller_document and store.seller_address %}
+          <dl>
+            <div><dt>Nome</dt><dd>{{ store.seller_name }}</dd></div>
+            <div><dt>CPF ou CNPJ</dt><dd>{{ store.seller_document }}</dd></div>
+            <div><dt>Endereço de contato</dt><dd>{{ store.seller_address }}</dd></div>
+            {% if store.seller_email %}<div><dt>E-mail</dt><dd>{{ store.seller_email }}</dd></div>{% endif %}
+          </dl>
+          <p>O endereço acima serve para contato. O lugar da entrega é combinado no WhatsApp.</p>
+        {% else %}
+          <p>O nome, o CPF ou CNPJ e o endereço de contato do vendedor aparecem aqui antes de a loja abrir para pedidos.</p>
+        {% endif %}
+        <p><a href="{{ contact_url }}" target="_blank" rel="noopener">Fale com o vendedor no WhatsApp</a></p>
+      </section>
+
+      <section id="site">
+        <h2>O que o site faz</h2>
+        <p>O site mostra as meias, os preços e o que há em estoque, registra o seu pedido e abre a conversa com o vendedor no WhatsApp. Não é preciso criar conta.</p>
+      </section>
+
+      <section id="entrega">
+        <h2>Entrega em mãos</h2>
+        <p><strong>Não há envio por Correios, transportadora, motoboy ou qualquer tipo de frete.</strong> Existem duas formas de receber:</p>
+        <ul>
+          <li>você busca as meias com o vendedor; ou</li>
+          <li>o vendedor leva até um lugar combinado com você.</li>
+        </ul>
+        <p>Isso acontece só em {{ store_city }} ou onde o vendedor estiver no dia. Lugar, dia e horário são combinados no WhatsApp e valem quando os dois confirmam na conversa.</p>
+        <p>Informar um bairro no pedido ajuda a combinar, mas ainda não marca a entrega. Ninguém é obrigado a ir a um lugar que não combinou. Se vocês não chegarem a um acordo, o pedido é cancelado e o que você pagou é devolvido por inteiro.</p>
+        <p>Prefira um lugar público e movimentado e confira as meias na hora.</p>
+      </section>
+
+      <section id="pedido">
+        <h2>Pedido e reserva</h2>
+        <p>Antes de confirmar, confira modelo, cor, tamanho e quantidade. Ao fazer o pedido, as meias ficam separadas para você:</p>
+        <ul>
+          <li>por {{ online_hold }}, se você escolheu pagar no site;</li>
+          <li>por {{ arranged_hold }}, se você escolheu combinar o pagamento no WhatsApp.</li>
+        </ul>
+        <p>Depois que vocês combinam a entrega, o vendedor mantém as meias separadas até o dia marcado. Sem pagamento nem combinação nesse prazo, o pedido expira e as meias voltam ao estoque. Se expirar, você pode fazer outro pedido.</p>
+        <p>Se o pagamento for aprovado depois do prazo e as meias já tiverem sido vendidas, você escolhe entre outro produto e a devolução de todo o valor.</p>
+        <p>Informe um número de WhatsApp correto. É por ele que o vendedor fala com você. Se errou, avise pela conversa com o vendedor.</p>
+      </section>
+
+      <section id="pagamento">
+        <h2>Preço e pagamento</h2>
+        <p>O preço que vale é o que aparece no resumo quando você confirma o pedido. Não há cobrança de frete.</p>
+        <p>O pagamento pode ser combinado no WhatsApp. Quando a opção de pagar no site estiver disponível, ela aparece ao finalizar o pedido, e quem processa o Pix ou o cartão é o Mercado Pago. O site não recebe nem guarda os dados do seu cartão.</p>
+      </section>
+
+      <section id="encontro">
+        <h2>Se alguém não puder ir</h2>
+        <p>Avise no WhatsApp assim que souber e combinem outro dia ou lugar. O vendedor faz o mesmo se o imprevisto for dele. Não há multa.</p>
+        <p>Se o pedido já estiver pago, faltar ao encontro não faz você perder o dinheiro: dá para remarcar ou cancelar com devolução de todo o valor.</p>
+      </section>
+
+      <section id="cancelamento">
+        <h2>Cancelamento</h2>
+        <p>Você pode cancelar a qualquer momento antes de receber as meias, sem explicar o motivo. Peça no WhatsApp e informe o código do pedido.</p>
+        <p>Se o vendedor não puder cumprir o pedido, ele avisa e cancela. Nos dois casos, tudo o que você pagou é devolvido.</p>
+      </section>
+
+      <section id="desistencia">
+        <h2>Desistência em 7 dias</h2>
+        <p>Comprou pelo site e se arrependeu? Você tem 7 dias, contados do dia em que recebeu as meias, para desistir da compra. Não precisa explicar o motivo.</p>
+        <p>Avise no WhatsApp com o código do pedido. O vendedor confirma que recebeu o aviso e combina com você a devolução das meias, sem custo para você. O valor pago é devolvido por inteiro, de imediato e com correção monetária.</p>
+        <p>Em compras no cartão, o vendedor pede o estorno ao Mercado Pago, e a data em que ele aparece na fatura depende da administradora do cartão.</p>
+        <p>Esse direito está no artigo 49 do Código de Defesa do Consumidor.</p>
+      </section>
+
+      <section id="defeito">
+        <h2>Meia com defeito</h2>
+        <p>Você tem 90 dias, contados do recebimento, para reclamar de um defeito fácil de notar. Se o defeito estava escondido, os 90 dias começam quando ele aparece.</p>
+        <p>Avise no WhatsApp, de preferência com uma foto. Se o problema não for resolvido em até 30 dias, você escolhe: outra meia igual em perfeito estado, o dinheiro de volta com correção ou um desconto proporcional no preço. Quando a lei permite, você pode fazer essa escolha sem esperar os 30 dias.</p>
+        <p>Esses direitos estão nos artigos 18 e 26 do Código de Defesa do Consumidor.</p>
+      </section>
+
+      <section id="dados">
+        <h2>Seus dados</h2>
+        <p>A página de <a href="{% url "store:privacy" %}">privacidade</a> explica quais dados o site usa e como pedir acesso ou exclusão.</p>
+      </section>
+
+      <section id="lei">
+        <h2>Lei e reclamações</h2>
+        <p>Valem as leis brasileiras, em especial o Código de Defesa do Consumidor (Lei 8.078/1990) e as regras do comércio eletrônico (Decreto 7.962/2013). Nada nestes termos diminui os direitos que elas dão a você.</p>
+        <p>Se não conseguir resolver com o vendedor, procure o Procon. Você também pode entrar com uma ação na Justiça da cidade onde mora.</p>
+        <p>Se estes termos mudarem, a data no topo da página muda junto. Para cada pedido vale a versão aceita na hora da compra.</p>
+      </section>
+    </div>
+  </article>
+{% endblock %}

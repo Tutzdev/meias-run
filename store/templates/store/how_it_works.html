@@ -1,0 +1,54 @@
+{% extends "store/base.html" %}
+
+{% block title %}Como funciona | Meias Run{% endblock %}
+{% block description %}Escolha as meias no site e combine a entrega em mãos pelo WhatsApp, em {{ store_city }}.{% endblock %}
+
+{% block content %}
+  <article class="pagina como">
+    <h1 class="como-titulo">Pediu, combinou, calçou</h1>
+
+    <ol class="como-passos">
+      <li>
+        <h2>Escolha e faça o pedido</h2>
+        <p>Não precisa criar conta. Só nome e WhatsApp.</p>
+      </li>
+      <li>
+        <h2>Mande no WhatsApp</h2>
+        <p>O pedido abre pronto na conversa com o vendedor. É só enviar.</p>
+      </li>
+      <li>
+        <h2>Combine onde e quando</h2>
+        <p>Você busca com o vendedor ou ele leva até um lugar combinado.</p>
+      </li>
+      <li>
+        <h2>Pegue suas meias</h2>
+        <p>Em mãos, sem Correios e sem transportadora.</p>
+      </li>
+    </ol>
+
+    <div class="como-detalhes">
+      <section>
+        <h2>Onde</h2>
+        <p>Em {{ store_city }} ou onde o vendedor estiver no dia.</p>
+        {% if meeting_points %}
+          <ul class="como-lugares">
+            {% for point in meeting_points %}
+              <li><strong>{{ point.name }}</strong>{% if point.details %}<span>{{ point.details }}</span>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+
+      <section>
+        <h2>Pagamento</h2>
+        {% if online_payment %}
+          <p>Pague no site com Pix ou cartão, pelo Mercado Pago, ou combine o pagamento no WhatsApp.</p>
+        {% else %}
+          <p>Você combina a forma de pagamento com o vendedor no WhatsApp.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <a class="botao botao-principal" href="{% url "catalog:list" %}">Ver as meias</a>
+  </article>
+{% endblock %}

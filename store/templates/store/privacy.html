@@ -1,0 +1,75 @@
+{% extends "store/base.html" %}
+
+{% block title %}Privacidade | Meias Run{% endblock %}
+{% block description %}Quais dados a Meias Run usa para atender o seu pedido e como pedir acesso ou exclusão.{% endblock %}
+
+{% block content %}
+  <article class="pagina legal">
+    <header class="legal-topo">
+      <h1>Privacidade</h1>
+      <p class="ajuda">Atualizada em {{ updated_on|date:"j \d\e F \d\e Y"|lower }}</p>
+      <p class="legal-resumo">O site pede só o necessário para atender o seu pedido. Não usa rastreadores nem publicidade e não vende os seus dados.</p>
+    </header>
+
+    <nav class="legal-indice" aria-label="Assuntos da página de privacidade">
+      <ul>
+        <li><a href="#coleta">O que é guardado</a></li>
+        <li><a href="#uso">Para que serve</a></li>
+        <li><a href="#acesso">Quem recebe</a></li>
+        <li><a href="#cookies">Cookies</a></li>
+        <li><a href="#prazo">Por quanto tempo</a></li>
+        <li><a href="#direitos">Seus direitos</a></li>
+      </ul>
+    </nav>
+
+    <div class="legal-texto">
+      <section id="coleta">
+        <h2>O que é guardado</h2>
+        <p>Quando você faz um pedido, o site guarda:</p>
+        <ul>
+          <li>seu nome e seu número de WhatsApp;</li>
+          <li>a forma de receber, o lugar escolhido e o bairro ou ponto de referência, se você informar;</li>
+          <li>a observação, se você escrever uma;</li>
+          <li>as meias, as quantidades, os preços e a forma de pagamento;</li>
+          <li>a situação do pedido, as datas e o seu aceite dos termos de uso.</li>
+        </ul>
+        <p>Se você pagar no site, ele também guarda o número, a situação, a forma e o valor do pagamento informados pelo Mercado Pago. Os dados do cartão não passam pelo site.</p>
+        <p>O servidor pode registrar o endereço IP, a página acessada e o horário de cada visita, para segurança e correção de falhas. A tela de login, usada só pelo vendedor, também registra o IP de quem tenta entrar.</p>
+      </section>
+
+      <section id="uso">
+        <h2>Para que serve</h2>
+        <p>Os dados servem para separar as meias, falar com você, combinar a entrega, receber o pagamento e resolver trocas e devoluções. São necessários para cumprir a compra que você pediu e as obrigações da lei.</p>
+      </section>
+
+      <section id="acesso">
+        <h2>Quem recebe</h2>
+        <ul>
+          <li><strong>O vendedor</strong>, responsável pelos dados, vê os pedidos em uma área com senha.</li>
+          <li><strong>O WhatsApp</strong> recebe o texto do pedido quando você abre a conversa pelo site. A mensagem só chega ao vendedor quando você envia.</li>
+          <li><strong>O Mercado Pago</strong> recebe os dados do pagamento e o e-mail que você informar, se você pagar no site. Esse e-mail não fica guardado aqui.</li>
+          <li><strong>A empresa de hospedagem</strong> mantém o servidor onde o site e os pedidos ficam guardados.</li>
+          <li><strong>O serviço de e-mail</strong> do vendedor pode receber um aviso com os dados do pedido.</li>
+        </ul>
+        <p>O WhatsApp e o Mercado Pago têm as próprias regras de privacidade.</p>
+      </section>
+
+      <section id="cookies">
+        <h2>Cookies</h2>
+        <p>O site usa só cookies necessários para funcionar. Um mantém o seu carrinho por até {{ session_days }} dias e outro protege os formulários. Nenhum acompanha você em outros sites.</p>
+      </section>
+
+      <section id="prazo">
+        <h2>Por quanto tempo</h2>
+        <p>O pedido fica guardado enquanto for necessário para a entrega, as devoluções, as reclamações e as obrigações da lei. O site não apaga pedidos sozinho: você pode pedir a exclusão, e o vendedor apaga o que a lei não obriga a manter.</p>
+      </section>
+
+      <section id="direitos">
+        <h2>Seus direitos</h2>
+        <p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode perguntar quais dados seus estão guardados, receber uma cópia, corrigir e pedir a exclusão.</p>
+        <p><a href="{{ contact_url }}" target="_blank" rel="noopener">Peça pelo WhatsApp</a>{% if store.seller_email %} ou pelo e-mail <a href="mailto:{{ store.seller_email }}">{{ store.seller_email }}</a>{% endif %}. O vendedor pode confirmar que o número do pedido é seu antes de responder.</p>
+        <p>Se não resolver, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+      </section>
+    </div>
+  </article>
+{% endblock %}

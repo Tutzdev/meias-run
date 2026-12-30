@@ -1,1 +1,114 @@
+@layer components {
+  .como {
+    @apply py-12 sm:py-20;
+  }
 
+  .como-titulo {
+    @apply max-w-4xl text-5xl sm:text-7xl lg:text-8xl;
+    font-stretch: 100%;
+
+    @variant sm {
+      font-stretch: 125%;
+    }
+  }
+
+  .como-passos {
+    @apply mt-10 sm:mt-16;
+  }
+
+  .como-passos li {
+    @apply border-pista grid gap-2 border-t-4 py-6 sm:grid-cols-2 sm:gap-8 sm:py-8;
+  }
+
+  .como-passos li:last-child {
+    @apply border-listra border-b-4;
+  }
+
+  .como-passos h2 {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  .como-passos p {
+    @apply max-w-md text-lg;
+  }
+
+  .como-detalhes {
+    @apply my-12 grid gap-10 sm:grid-cols-2 sm:gap-8;
+  }
+
+  .como-detalhes h2 {
+    @apply mb-3 text-2xl;
+  }
+
+  .como-detalhes p {
+    @apply max-w-md;
+  }
+
+  .como-lugares {
+    @apply mt-4 flex max-w-md flex-col gap-3;
+  }
+
+  .como-lugares span {
+    @apply text-suave block;
+  }
+
+  .legal {
+    @apply grid gap-10 py-12 sm:py-16 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-16;
+  }
+
+  .legal-topo {
+    @apply lg:col-span-2;
+  }
+
+  .legal-topo h1 {
+    @apply mb-4 text-4xl sm:text-6xl;
+  }
+
+  .legal-resumo {
+    @apply mt-6 max-w-2xl text-lg font-medium sm:text-xl;
+  }
+
+  .legal-indice ul {
+    @apply grid grid-cols-2 gap-x-6 lg:sticky lg:top-24 lg:block;
+  }
+
+  .legal-indice a {
+    @apply text-pista flex min-h-11 items-center leading-tight underline-offset-4 hover:underline;
+  }
+
+  .legal-texto {
+    @apply flex max-w-2xl flex-col gap-12 leading-relaxed;
+  }
+
+  .legal-texto section {
+    @apply flex scroll-mt-24 flex-col gap-4;
+  }
+
+  .legal-texto h2 {
+    @apply text-2xl;
+  }
+
+  .legal-texto ul {
+    @apply flex list-disc flex-col gap-2 pl-5;
+  }
+
+  .legal-texto li::marker {
+    @apply text-pista;
+  }
+
+  .legal-texto a {
+    @apply text-pista font-medium underline underline-offset-4;
+  }
+
+  .legal-texto dl {
+    @apply flex flex-col gap-3;
+  }
+
+  .legal-texto dt {
+    @apply text-suave text-sm;
+  }
+
+  .legal-texto dd {
+    @apply font-medium wrap-anywhere;
+  }
+}
