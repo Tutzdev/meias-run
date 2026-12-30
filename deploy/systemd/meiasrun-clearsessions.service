@@ -1,0 +1,21 @@
+[Unit]
+Description=Meias Run: delete old sessions and login records
+Wants=postgresql.service
+After=network-online.target postgresql.service
+ConditionPathExists=/opt/meiasrun/current/manage.py
+
+[Service]
+Type=oneshot
+User=meiasrun
+Group=meiasrun
+WorkingDirectory=/opt/meiasrun/current
+EnvironmentFile=/etc/meiasrun.env
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ExecStart=/opt/meiasrun/current/.venv/bin/python manage.py clearsessions
+ExecStart=/opt/meiasrun/current/.venv/bin/python manage.py axes_reset_logs --age 90
+TimeoutStartSec=300
+Nice=10
+CPUWeight=20
+MemoryHigh=200M
+MemoryMax=250M
+TasksMax=32

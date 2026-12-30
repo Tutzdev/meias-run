@@ -1,0 +1,97 @@
+name: Deploy
+run-name: "Deploy: ${{ inputs.version || 'new version' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Empty publishes the latest commit. To roll back, type the version, for example v2"
+        required: false
+      description:
+        description: "What changed in this version (shown in the release list)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to the VPS
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      checks: read
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Choose the version
+        id: version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: bash .github/scripts/choose-version.sh
+
+      - name: CI must be green on this commit
+        if: steps.version.outputs.is_new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.version.outputs.sha }}
+        run: |
+          result="$(gh api --method GET "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs" \
+            --field check_name="CI passed" --field filter=latest \
+            --jq '[.check_runs[].conclusion // "pending"] | if length == 0 then "missing" else (unique | join(",")) end')"
+          [ "$result" = success ] || { echo "::error::CI on this commit: $result. Publish when it is green."; exit 1; }
+
+      - name: Prepare SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          for name in VPS_HOST VPS_USER VPS_SSH_KEY VPS_KNOWN_HOSTS; do
+            [ -n "${!name}" ] || { echo "::error::Secret $name is missing (Settings > Environments > production)."; exit 1; }
+          done
+
+          install -m 700 -d ~/.ssh
+          (umask 077 && printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null
+
+      - name: Release
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          SHA: ${{ steps.version.outputs.sha }}
+        run: |
+          ssh -i ~/.ssh/deploy_key \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes \
+            -o ConnectTimeout=15 \
+            -o ServerAliveInterval=30 \
+            "$VPS_USER@$VPS_HOST" "deploy $SHA"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+
+      - name: Record the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.version.outputs.sha }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PREVIOUS: ${{ steps.version.outputs.previous }}
+          IS_NEW: ${{ steps.version.outputs.is_new }}
+          DESCRIPTION: ${{ inputs.description }}
+        run: bash .github/scripts/record-version.sh

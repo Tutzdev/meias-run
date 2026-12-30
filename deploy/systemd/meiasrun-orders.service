@@ -1,0 +1,23 @@
+[Unit]
+Description=Meias Run: confirm open payments, then release stock of overdue orders
+Wants=postgresql.service
+After=network-online.target postgresql.service
+ConditionPathExists=/opt/meiasrun/current/manage.py
+
+[Service]
+Type=oneshot
+User=meiasrun
+Group=meiasrun
+WorkingDirectory=/opt/meiasrun/current
+EnvironmentFile=/etc/meiasrun.env
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# O "-" e o limite próprio garantem que o Mercado Pago fora do ar não impede a devolução do estoque.
+ExecStart=-/usr/bin/timeout 150 /opt/meiasrun/current/.venv/bin/python manage.py reconcile_payments
+ExecStart=/opt/meiasrun/current/.venv/bin/python manage.py expire_orders
+TimeoutStartSec=180
+OOMPolicy=continue
+Nice=10
+CPUWeight=20
+MemoryHigh=200M
+MemoryMax=250M
+TasksMax=32

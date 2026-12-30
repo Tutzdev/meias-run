@@ -1,0 +1,15 @@
+**/__pycache__
+**/*.pyc
+.*
+*.md
+Dockerfile
+compose.yml
+requirements-dev.txt
+deploy/*
+!deploy/gunicorn.conf.py
+docs
+media
+node_modules
+staticfiles
+static/css/app.css
+tests

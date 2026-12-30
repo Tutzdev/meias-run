@@ -1,0 +1,11 @@
+[Unit]
+Description=Meias Run: confirm payments and release overdue stock every 5 minutes
+
+[Timer]
+OnCalendar=*:0/5
+RandomizedDelaySec=20s
+AccuracySec=10s
+Persistent=no
+
+[Install]
+WantedBy=timers.target

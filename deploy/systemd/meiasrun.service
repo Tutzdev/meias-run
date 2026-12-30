@@ -1,0 +1,33 @@
+[Unit]
+Description=Meias Run (gunicorn)
+Wants=network-online.target postgresql.service
+After=network-online.target postgresql.service
+ConditionPathExists=/opt/meiasrun/current/manage.py
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=meiasrun
+Group=meiasrun
+WorkingDirectory=/opt/meiasrun/current
+EnvironmentFile=/etc/meiasrun.env
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MALLOC_ARENA_MAX=2
+RuntimeDirectory=meiasrun
+ExecStart=/opt/meiasrun/current/.venv/bin/python -m gunicorn --config deploy/gunicorn.conf.py config.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStartSec=60
+TimeoutStopSec=30
+Restart=always
+RestartSec=2
+RestartSteps=5
+RestartMaxDelaySec=60
+MemoryHigh=300M
+MemoryMax=400M
+MemorySwapMax=200M
+TasksMax=64
+OOMPolicy=continue
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,52 @@
+x-app: &app
+  build: .
+  image: meias-run
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgres://meiasrun:meiasrun@postgres:5432/meiasrun
+    DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-compose-only-not-a-secret}
+    DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+    MEDIA_ROOT: /app/media
+    SITE_URL: http://localhost:8085
+  volumes:
+    - media:/app/media
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: meiasrun
+      POSTGRES_USER: meiasrun
+      POSTGRES_PASSWORD: meiasrun
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --host=127.0.0.1 --username=meiasrun --dbname=meiasrun"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  setup:
+    <<: *app
+    command: sh -c "python manage.py migrate --noinput && python manage.py seed_demo --force"
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    init: true
+    ports:
+      - "127.0.0.1:8085:8085"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+volumes:
+  database:
+  media:

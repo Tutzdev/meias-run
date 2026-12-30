@@ -1,0 +1,36 @@
+[Unit]
+Description=Meias Run: back up the database and photos
+Wants=postgresql.service
+After=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/meiasrun/bin/backup.sh daily
+TimeoutStartSec=600
+Nice=15
+IOSchedulingClass=idle
+CPUWeight=10
+MemoryMax=300M
+TasksMax=16
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID CAP_DAC_READ_SEARCH
+ProtectSystem=strict
+ReadWritePaths=/opt/meiasrun/backups
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+LimitCORE=0

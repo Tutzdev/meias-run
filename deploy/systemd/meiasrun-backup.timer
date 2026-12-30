@@ -1,0 +1,11 @@
+[Unit]
+Description=Meias Run: daily backup
+
+[Timer]
+OnCalendar=*-*-* 04:40:00 America/Sao_Paulo
+RandomizedDelaySec=5m
+AccuracySec=10s
+Persistent=yes
+
+[Install]
+WantedBy=timers.target
