@@ -10,11 +10,11 @@
 
     {% if form.is_bound %}
       <div class="recado recado-error" role="alert">
-        {% if form.non_field_errors or colorways.non_form_errors %}
-          {{ form.non_field_errors }}{{ colorways.non_form_errors }}
-        {% else %}
+        {% if form.errors or colorways.total_error_count > colorways.non_form_errors|length %}
           <p>Ainda não foi salva. Confira o que está em vermelho.</p>
         {% endif %}
+        {{ form.non_field_errors }}
+        {% if not form.errors and colorways.total_error_count == colorways.non_form_errors|length %}{{ colorways.non_form_errors }}{% endif %}
         {% if must_pick_photos_again %}<p>Escolha as fotos novas outra vez antes de salvar.</p>{% endif %}
       </div>
     {% endif %}

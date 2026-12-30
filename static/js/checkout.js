@@ -5,7 +5,10 @@ function rememberSubmission(form) {
 }
 
 function setBusy(form, busy) {
-  form.querySelector("button").disabled = busy;
+  const button = form.querySelector("button");
+  button.dataset.rotulo ??= button.textContent;
+  button.textContent = busy ? button.dataset.enviando : button.dataset.rotulo;
+  button.disabled = busy;
   form.setAttribute("aria-busy", String(busy));
 }
 
@@ -29,7 +32,6 @@ if (form) {
   });
 
   window.addEventListener("pageshow", () => setBusy(form, false));
-  form.querySelector("[aria-invalid=true]")?.focus();
 }
 
 openWhatsAppOnce();

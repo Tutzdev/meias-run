@@ -81,7 +81,7 @@
   }
 
   .topo-linha {
-    @apply flex min-h-16 items-center justify-between gap-1 sm:gap-4;
+    @apply flex min-h-16 flex-wrap items-center justify-between gap-x-1 sm:gap-x-4;
   }
 
   .topo-marca {
@@ -142,7 +142,7 @@
   }
 
   .rodape-linha {
-    @apply flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between;
+    @apply flex flex-col gap-4 xl:flex-row xl:items-baseline xl:justify-between;
   }
 
   .rodape-cidade {
@@ -151,6 +151,10 @@
 
   .rodape-loja address {
     @apply text-suave mt-2 flex flex-col text-sm not-italic;
+  }
+
+  .rodape-loja address a {
+    @apply flex min-h-11 items-center self-start underline underline-offset-4;
   }
 
   .rodape-menu {
@@ -353,8 +357,12 @@
     @apply py-20 sm:py-28;
   }
 
+  .vazio-pagina img {
+    @apply mb-6;
+  }
+
   .escolha {
-    @apply grid pb-20;
+    @apply grid grid-cols-[minmax(0,1fr)] pb-20;
   }
 
   .palco {
@@ -435,7 +443,7 @@
   }
 
   .tamanho {
-    @apply border-linha relative flex min-h-14 cursor-pointer flex-col items-center justify-center rounded-lg border-2 px-3 py-2 text-center;
+    @apply border-contorno relative flex min-h-14 cursor-pointer flex-col items-center justify-center rounded-lg border-2 px-3 py-2 text-center;
   }
 
   .tamanho input {

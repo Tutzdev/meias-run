@@ -1,4 +1,4 @@
-{% load humanize panel_extras %}
+{% load humanize order_items panel_extras %}
 <a class="resumo{% if order.needs_attention %} resumo-atencao{% endif %}" href="{% url 'panel:order_detail' order.id %}">
   <span class="resumo-cabeca">
     <strong>{{ order.customer_name }}</strong>
@@ -6,7 +6,7 @@
   </span>
   {% if order.needs_attention %}<span class="etiqueta etiqueta-atencao">Precisa da sua atenção</span>{% endif %}
   <span class="resumo-itens">
-    {% for item in order.items.all %}<span>{{ item.quantity }}x {{ item.product_name }}, {{ item.color_name }}, <span class="whitespace-nowrap">{{ item.size }}</span></span>{% endfor %}
+    {% for item in order.items.all %}<span>{{ item.quantity }}x {{ item.product_name }}, {{ item.color_name }}, <span class="whitespace-nowrap">{{ item.size|size_label }}</span></span>{% endfor %}
   </span>
   <span class="resumo-lugar">{% include "panel/_place.html" %}</span>
   <span class="resumo-pe">

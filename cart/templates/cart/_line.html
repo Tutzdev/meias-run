@@ -4,22 +4,23 @@
     {% include "catalog/_picture.html" %}
   </a>
 
-  <div class="compra-item-dados">
-    <a class="compra-item-nome" href="{{ product.get_absolute_url }}?cor={{ colorway.id|unlocalize }}">{{ product.name }}</a>
-    <p class="ajuda">{{ colorway.name }}<br>{{ line.variant.get_size_display }}</p>
+  <div class="compra-item-topo">
+    <div class="compra-item-dados">
+      <a class="compra-item-nome" href="{{ product.get_absolute_url }}?cor={{ colorway.id|unlocalize }}">{{ product.name }}</a>
+      <p class="ajuda">{{ colorway.name }}<br>{{ line.variant.get_size_display }}</p>
+    </div>
+    <p class="compra-item-subtotal">R$&nbsp;{{ line.subtotal|floatformat:"2g" }}</p>
   </div>
-
-  <p class="compra-item-subtotal">R$&nbsp;{{ line.subtotal|floatformat:"2g" }}</p>
 
   <div class="compra-item-acoes">
     <form class="passo" method="post" action="{% url "cart:update" %}" hx-post="{% url "cart:update" %}">
       {% csrf_token %}
       <input type="hidden" name="variant" value="{{ line.variant.id|unlocalize }}">
-      <button id="menos-{{ line.variant.id|unlocalize }}" name="quantity" value="{{ line.quantity|add:"-1"|unlocalize }}" aria-label="Tirar um par de {{ product.name }} {{ colorway.name }}"{% if line.quantity == 1 %} disabled{% endif %}>
+      <button id="menos-{{ line.variant.id|unlocalize }}" name="quantity" value="{{ line.quantity|add:"-1"|unlocalize }}" aria-label="Tirar um par de {{ product.name }} {{ colorway.name }}" aria-describedby="pares-{{ line.variant.id|unlocalize }}"{% if line.quantity == 1 %} disabled{% endif %}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <span class="passo-valor"><span class="sr-only">Quantidade: </span>{{ line.quantity }}</span>
-      <button id="mais-{{ line.variant.id|unlocalize }}" name="quantity" value="{{ line.quantity|add:"1"|unlocalize }}" aria-label="Mais um par de {{ product.name }} {{ colorway.name }}"{% if not line.can_increase %} disabled{% endif %}>
+      <span class="passo-valor" id="pares-{{ line.variant.id|unlocalize }}"><span class="sr-only">Quantidade: </span>{{ line.quantity }}</span>
+      <button id="mais-{{ line.variant.id|unlocalize }}" name="quantity" value="{{ line.quantity|add:"1"|unlocalize }}" aria-label="Mais um par de {{ product.name }} {{ colorway.name }}" aria-describedby="pares-{{ line.variant.id|unlocalize }}"{% if not line.can_increase %} disabled{% endif %}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </form>

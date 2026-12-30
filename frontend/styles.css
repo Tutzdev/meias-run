@@ -30,6 +30,7 @@
   --color-algodao: #ffffff;
   --color-mescla: #e8ebf3;
   --color-linha: #c9d0e3;
+  --color-contorno: #7a85ad;
   --color-listra: #ffc83d;
   --color-certo: #0b7a4b;
   --color-erro: #c0243c;
@@ -59,6 +60,18 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.02em;
+  }
+
+  a,
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  ::placeholder {
+    color: var(--color-suave);
+    opacity: 1;
   }
 
   :focus-visible {
@@ -99,6 +112,10 @@
     @apply bg-mescla text-suave cursor-not-allowed;
   }
 
+  [aria-busy="true"] .botao:disabled {
+    @apply bg-tinta text-algodao cursor-progress;
+  }
+
   .botao-principal {
     @apply bg-pista text-algodao hover:bg-pista-escura;
   }
@@ -123,7 +140,7 @@
   .campo input:not([type="radio"], [type="checkbox"], [type="color"]),
   .campo select,
   .campo textarea {
-    @apply border-linha bg-algodao min-h-12 w-full rounded-lg border-2 px-3.5 py-2 text-base;
+    @apply border-contorno bg-algodao min-h-12 w-full rounded-lg border-2 px-3.5 py-2 text-base;
   }
 
   .campo input:focus,

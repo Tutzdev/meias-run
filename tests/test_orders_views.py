@@ -29,16 +29,27 @@ def make_unpaid_order(minutes=30, **overrides):
 
 
 def test_an_arranged_order_shows_the_items_and_the_whatsapp_button(client):
-    order = make_order(make_variant(product=make_product(name="Raia")), quantity=2)
+    raia = make_variant(product=make_product(name="Raia"))
+    order = make_order(raia, quantity=2, reserved_until=timezone.now() + timedelta(days=2))
 
     content = page(client, order)
 
+    assert "Pedido feito" in content
     assert order.code in content
     assert "2x Raia" in content
     assert "39,80" in content
     assert owner_link(order) in content
     assert 'target="_blank" rel="noopener"' in content
     assert "hx-trigger" not in content
+
+
+def test_a_confirmed_arrangement_is_shown_and_still_leads_to_the_owner(client):
+    order = make_order(reserved_until=None)
+
+    content = page(client, order)
+
+    assert "Entrega combinada" in content
+    assert owner_link(order) in content
 
 
 def test_an_unpaid_order_shows_the_pay_button_and_watches_the_status(client):
@@ -75,6 +86,7 @@ def test_the_status_poll_answers_only_when_something_changed(client):
     assert "Pagamento confirmado" in content
     assert "para combinar o lugar e o dia" in content
     assert "data-enviar" in content
+    assert "O pedido foi atualizado" in content
 
 
 def test_a_paid_order_without_stock_tells_the_customer_the_truth(client):

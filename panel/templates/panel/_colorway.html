@@ -19,6 +19,7 @@
         <label class="tinta">{{ form.base_color }}<span>{{ form.base_color.label }}</span></label>
         <label class="tinta">{{ form.accent_color }}<span>{{ form.accent_color.label }}</span></label>
       </div>
+      <p class="ajuda col-span-2">As duas cores aparecem na bolinha que o cliente toca para escolher.</p>
       <div class="campo col-span-2"><label for="{{ form.pattern.id_for_label }}">{{ form.pattern.label }}</label>{{ form.pattern }}{{ form.pattern.errors }}</div>
       <div class="campo col-span-2"><label for="{{ form.height.id_for_label }}">{{ form.height.label }}</label>{{ form.height }}{{ form.height.errors }}</div>
     </fieldset>

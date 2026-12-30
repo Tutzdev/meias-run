@@ -1,6 +1,8 @@
 const MAX_SIDE = 1600;
 const JPEG_QUALITY = 0.9;
 
+let lastSubmitter = "";
+
 async function shrinkJpeg(file) {
   const bitmap = await createImageBitmap(file);
   const scale = MAX_SIDE / Math.max(bitmap.width, bitmap.height);
@@ -84,6 +86,12 @@ function step(button) {
   input.value = Math.min(Math.max(next, Number(input.min)), Number(input.max));
 }
 
+function returnFocus() {
+  if (document.activeElement === document.body && lastSubmitter) {
+    document.getElementById(lastSubmitter)?.focus();
+  }
+}
+
 function setSending(form, isSending) {
   for (const button of form.querySelectorAll("button:not([type=button])")) {
     button.disabled = isSending;
@@ -106,11 +114,17 @@ document.addEventListener("click", ({ target }) => {
   }
 });
 
-document.addEventListener("submit", ({ target }) => setSending(target, true));
+document.addEventListener("submit", ({ target, submitter }) => {
+  lastSubmitter = submitter?.id ?? "";
+  setSending(target, true);
+});
 
 document.addEventListener("htmx:afterRequest", ({ detail }) => {
-  if (detail.elt.matches("form")) {
-    setSending(detail.elt, false);
+  const { elt } = detail.requestConfig;
+
+  if (elt.matches("form")) {
+    setSending(elt, false);
+    returnFocus();
   }
 });
 

@@ -7,7 +7,7 @@
   {% endif %}
 
   {% for row in form.rows %}
-    {% ifchanged row.variant.colorway_id %}<h3>{{ row.variant.colorway.name }}</h3>{% endifchanged %}
+    {% ifchanged row.variant.colorway_id %}<h2>{{ row.variant.colorway.name }}</h2>{% endifchanged %}
     <div class="contador">
       <label for="{{ row.stock.id_for_label }}">{{ row.label }}{% with units=reserved|get:row.variant.id %}{% if units %} <span class="ajuda">mais {{ units }} em pedidos</span>{% endif %}{% endwith %}</label>
       <span class="contador-conta">
@@ -22,6 +22,6 @@
   {% endfor %}
 
   {% if reserved %}<p class="ajuda">Conte só o que está livre para vender. As meias em pedidos já foram descontadas.</p>{% endif %}
-  <button class="botao botao-principal">Salvar estoque</button>
+  <button id="salvar-estoque-{{ product.id|stringformat:"d" }}" class="botao botao-principal">Salvar estoque</button>
 </form>
 {% if saved %}{% include "panel/_total_stock.html" with total=total_stock oob=True %}{% endif %}

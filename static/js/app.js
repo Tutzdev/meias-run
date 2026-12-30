@@ -37,6 +37,26 @@ function floatNotices() {
   }
 }
 
+function findNextFocus({ target, requestConfig }) {
+  if (target.id === "adicionado") {
+    return requestConfig.elt.querySelector("button");
+  }
+
+  if (target.id === "carrinho") {
+    const { variant } = requestConfig.parameters;
+    const stepper = document.querySelector(`#menos-${variant}:enabled, #mais-${variant}:enabled`);
+    return stepper ?? document.getElementById("conteudo");
+  }
+
+  return null;
+}
+
+function restoreFocus(detail) {
+  if (document.activeElement === document.body) {
+    findNextFocus(detail)?.focus({ preventScroll: true });
+  }
+}
+
 window.addEventListener("pageswap", (event) => {
   carrySockAcrossPages(event.viewTransition, event.activation?.entry?.url);
 });
@@ -47,7 +67,15 @@ window.addEventListener("pagereveal", (event) => {
 
 window.addEventListener("pageshow", refreshCartCount);
 
-document.addEventListener("htmx:afterSettle", () => {
-  refreshCartCount();
-  floatNotices();
+document.addEventListener("htmx:oobAfterSwap", ({ detail }) => {
+  if (detail.target.id === "avisos") {
+    floatNotices();
+  }
 });
+
+document.addEventListener("htmx:afterSettle", ({ detail }) => {
+  refreshCartCount();
+  restoreFocus(detail);
+});
+
+document.querySelector("[aria-invalid=true]")?.focus();

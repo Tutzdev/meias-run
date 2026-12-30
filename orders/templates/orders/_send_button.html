@@ -1,1 +1,1 @@
-<a class="botao botao-claro botao-enviar" href="{{ owner_link }}" target="_blank" rel="noopener" data-enviar="{{ order.checkout_key }}">Enviar pedido no WhatsApp</a>
+<a class="botao {% if quiet %}botao-contorno{% else %}botao-claro{% endif %} botao-enviar" href="{{ owner_link }}" target="_blank" rel="noopener" data-enviar="{{ order.checkout_key }}">Enviar pedido no WhatsApp</a>

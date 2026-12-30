@@ -36,7 +36,13 @@
 
         <section class="etapa">
           <h2 id="{{ form.payment_method.auto_id }}_titulo">{{ form.payment_method.label }}</h2>
-          {% include "orders/_choices.html" with field=form.payment_method %}
+          {% if form.payment_method.field.choices|length == 1 %}
+            <p>Você combina o pagamento com o vendedor no WhatsApp.</p>
+            <input type="hidden" name="payment_method" value="{{ form.payment_method.field.choices.0.0 }}">
+            {{ form.payment_method.errors }}
+          {% else %}
+            {% include "orders/_choices.html" with field=form.payment_method %}
+          {% endif %}
         </section>
 
         <section class="etapa">
@@ -52,7 +58,7 @@
         <ul class="compra-resumo-itens">
           {% for line in cart.lines %}
             <li>
-              <span>{{ line.quantity }}x {{ line.variant.colorway.product.name }}<br><span class="ajuda">{{ line.variant.colorway.name }}, {{ line.variant.get_size_display }}</span></span>
+              <span>{{ line.quantity }}x {{ line.variant.colorway.product.name }}<br><span class="ajuda">{{ line.variant.colorway.name }}, <span class="whitespace-nowrap">{{ line.variant.get_size_display }}</span></span></span>
               <span>R$&nbsp;{{ line.subtotal|floatformat:"2g" }}</span>
             </li>
           {% endfor %}
@@ -65,7 +71,7 @@
           {{ form.accept_terms.errors }}
         </div>
 
-        <button class="botao botao-principal">Fazer pedido</button>
+        <button class="botao botao-principal" data-enviando="Enviando…">Fazer pedido</button>
       </section>
     </form>
   </div>

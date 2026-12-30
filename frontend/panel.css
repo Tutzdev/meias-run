@@ -21,19 +21,27 @@
   }
 
   .painel-topo {
-    @apply border-linha mx-auto flex max-w-4xl items-center justify-between px-5 md:border-b;
+    @apply bg-pista text-algodao;
+  }
+
+  .painel-topo-linha {
+    @apply mx-auto flex max-w-4xl items-center justify-between gap-4 px-5;
   }
 
   .painel-marca {
     @apply flex min-h-14 items-center;
   }
 
+  .painel-loja {
+    @apply flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 md:text-base;
+  }
+
   .painel-abas {
-    @apply border-linha bg-algodao fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 border-t md:static md:flex md:gap-2 md:border-0;
+    @apply border-linha bg-algodao md:bg-pista fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 border-t md:static md:ml-auto md:flex md:gap-2 md:border-0;
     padding-bottom: env(safe-area-inset-bottom);
 
     a {
-      @apply text-suave relative flex min-h-16 flex-col items-center justify-center gap-1 text-sm font-semibold md:min-h-14 md:flex-row md:gap-2 md:px-4 md:text-base;
+      @apply text-suave md:text-algodao relative flex min-h-16 flex-col items-center justify-center gap-1 text-sm font-semibold md:min-h-14 md:flex-row md:gap-2 md:px-4 md:text-base;
     }
 
     svg {
@@ -46,18 +54,22 @@
     }
 
     a[aria-current] {
-      @apply text-tinta;
+      @apply text-tinta md:text-algodao;
     }
 
     a[aria-current]::before {
       @apply absolute inset-x-6 top-0 h-2 md:inset-x-4 md:top-auto md:bottom-0;
       content: "";
       background: linear-gradient(var(--color-listra) 3px, transparent 3px 5px, var(--color-pista) 5px);
+
+      @variant md {
+        background: linear-gradient(var(--color-listra) 3px, transparent 3px 5px, var(--color-algodao) 5px);
+      }
     }
   }
 
   .painel-conteudo {
-    @apply mx-auto max-w-4xl px-5 pt-4 outline-none md:pt-10;
+    @apply mx-auto max-w-4xl px-5 pt-7 outline-none md:pt-10;
   }
 
   .recados {
@@ -93,7 +105,7 @@
     @apply mt-5 flex gap-2;
 
     input {
-      @apply border-linha focus:border-pista min-h-12 w-full min-w-0 rounded-lg border-2 px-3.5 text-base;
+      @apply border-contorno focus:border-pista min-h-12 w-full min-w-0 rounded-lg border-2 px-3.5 text-base;
     }
 
     .botao {
@@ -357,7 +369,7 @@
       @apply bg-algodao;
     }
 
-    h3 {
+    h2 {
       @apply mt-2 text-base;
       font-stretch: 100%;
     }
@@ -395,7 +407,7 @@
     }
 
     input {
-      @apply border-linha bg-algodao h-12 w-18 rounded-lg border-2 text-center text-lg font-semibold tabular-nums;
+      @apply border-contorno bg-algodao h-12 w-18 rounded-lg border-2 text-center text-lg font-semibold tabular-nums;
     }
   }
 
@@ -479,7 +491,7 @@
     @apply flex cursor-pointer flex-col gap-1.5 text-sm font-semibold;
 
     input {
-      @apply border-linha bg-algodao h-14 w-full cursor-pointer rounded-lg border-2 p-1;
+      @apply border-contorno bg-algodao h-14 w-full cursor-pointer rounded-lg border-2 p-1;
     }
   }
 
@@ -490,6 +502,7 @@
   .cartela-arquivo .botao:focus-within {
     outline: 3px solid var(--color-listra);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-tinta);
   }
 
   .marca {
@@ -508,7 +521,7 @@
     }
 
     input {
-      @apply border-linha focus:border-pista h-12 w-full rounded-lg border-2 text-center text-lg font-semibold tabular-nums;
+      @apply border-contorno focus:border-pista h-12 w-full rounded-lg border-2 text-center text-lg font-semibold tabular-nums;
     }
 
     .ajuda {
@@ -551,6 +564,8 @@
 
   .cartela-tirar:focus-within {
     outline: 3px solid var(--color-listra);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-tinta);
   }
 
   .cartela:has(.cartela-tirar :checked) {

@@ -43,6 +43,9 @@ def checkout(request: HttpRequest) -> HttpResponse:
     for change in fit_to_stock(cart):
         notify_limited(request, change)
 
+    if not cart.lines():
+        return redirect("cart:detail")
+
     if not _can_order(request):
         messages.warning(request, CLOSED)
         return redirect("cart:detail")

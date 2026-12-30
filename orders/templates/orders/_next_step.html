@@ -5,11 +5,15 @@
     {% csrf_token %}
     <button id="pagar-agora" class="botao botao-claro">Pagar agora</button>
   </form>
+{% elif stage == "arranging" and not order.reserved_until %}
+  <h1>Entrega combinada</h1>
+  <p>Suas meias estão separadas. Se precisar mudar o lugar ou o dia, fale com o vendedor.</p>
+  {% include "orders/_send_button.html" with quiet=True %}
 {% elif stage == "arranging" %}
   <h1>Pedido feito</h1>
   <p>Agora envie o pedido ao vendedor. É no WhatsApp que vocês combinam o lugar, o dia e o pagamento.</p>
   {% include "orders/_send_button.html" %}
-  {% if order.reserved_until %}<p class="situacao-prazo">Suas meias ficam separadas até {{ order.reserved_until|date:"j \d\e F, H:i"|lower }}.</p>{% endif %}
+  <p class="situacao-prazo">Suas meias ficam separadas até {{ order.reserved_until|date:"j \d\e F, H:i"|lower }}.</p>
 {% elif stage == "paid" %}
   <h1>Pagamento confirmado</h1>
   {% if holds_stock %}

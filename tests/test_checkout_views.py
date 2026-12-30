@@ -152,7 +152,7 @@ def test_a_stock_that_ran_short_adjusts_the_cart_and_keeps_what_was_typed(shoppe
     response = shopper.post(URL, form_data())
     content = response.content.decode()
 
-    assert "só resta 1 par" in content
+    assert "Só resta 1 par" in content
     assert "Vila Santa Cecília" in content
     assert 'name="shown_total" value="19.90"' in content
     assert not Order.objects.exists()

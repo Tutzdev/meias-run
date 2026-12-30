@@ -38,7 +38,7 @@ def test_quantity_is_limited_by_the_stock_and_the_customer_is_told(client):
     response = client.post(reverse("cart:add"), {"variant": variant.id, "quantity": 9}, follow=True)
 
     assert saved_cart(client) == {str(variant.id): 2}
-    assert "só restam 2 pares" in response.content.decode()
+    assert "Só restam 2 pares" in response.content.decode()
 
 
 def test_quantity_is_limited_per_item_and_the_customer_is_told(client, settings):
@@ -140,7 +140,7 @@ def test_the_cart_page_follows_a_stock_that_went_down(client):
     variant.stock = 1
     variant.save()
 
-    assert "só resta 1 par" in cart_text(client)
+    assert "Só resta 1 par" in cart_text(client)
     assert saved_cart(client) == {str(variant.id): 1}
 
 

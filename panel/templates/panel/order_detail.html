@@ -1,5 +1,5 @@
 {% extends "panel/base.html" %}
-{% load panel_extras %}
+{% load order_items panel_extras %}
 {% block title %}Pedido {{ order.code }}{% endblock %}
 {% block content %}
   <a class="voltar" href="{% url 'panel:orders' %}">Voltar para os pedidos</a>
@@ -64,7 +64,7 @@
         <ul class="itens">
           {% for item in order.items.all %}
             <li>
-              <span><strong>{{ item.quantity }}x {{ item.product_name }}</strong><br>{{ item.color_name }}, <span class="whitespace-nowrap">tamanho {{ item.size }}</span></span>
+              <span><strong>{{ item.quantity }}x {{ item.product_name }}</strong><br>{{ item.color_name }}, <span class="whitespace-nowrap">{{ item.size|size_label }}</span></span>
               <span>{{ item.subtotal|reais }}</span>
             </li>
           {% endfor %}
@@ -77,7 +77,7 @@
         <p>{% include "panel/_place.html" %}</p>
         {% if order.meeting_point.details %}<p class="ajuda">{{ order.meeting_point.details }}</p>{% endif %}
         <p>{% if order.payment_method == "online" %}Pagamento pelo site{% else %}Pagamento combinado direto com você{% endif %}</p>
-        {% if order.customer_note %}<blockquote>{{ order.customer_note }}</blockquote>{% endif %}
+        {% if order.customer_note %}<blockquote>{{ order.customer_note|linebreaksbr }}</blockquote>{% endif %}
       </section>
 
       {% if order.payments.all %}

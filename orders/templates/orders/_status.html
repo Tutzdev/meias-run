@@ -13,7 +13,7 @@
       <ul class="compra-resumo-itens">
         {% for item in order.items.all %}
           <li>
-            <span>{{ item.quantity }}x {{ item.product_name }}<br><span class="ajuda">{{ item.color_name }}, {{ item.size|size_label }}</span></span>
+            <span>{{ item.quantity }}x {{ item.product_name }}<br><span class="ajuda">{{ item.color_name }}, <span class="whitespace-nowrap">{{ item.size|size_label }}</span></span></span>
             <span>R$&nbsp;{{ item.subtotal|floatformat:"2g" }}</span>
           </li>
         {% endfor %}
@@ -31,7 +31,7 @@
         </div>
         <div>
           <dt>Pagamento</dt>
-          <dd>{% if order.paid_at %}Pago em {{ order.paid_at|date:"j \d\e F, H:i"|lower }}{% else %}{{ order.get_payment_method_display }}{% endif %}</dd>
+          <dd>{% if order.paid_at %}Pago em {{ order.paid_at|date:"j \d\e F, H:i"|lower }}{% elif order.payment_method == "online" %}Pix ou cartão, pelo site{% else %}{{ order.get_payment_method_display }}{% endif %}</dd>
         </div>
         {% if order.customer_note %}
           <div>
@@ -48,3 +48,4 @@
     </div>
   </div>
 </div>
+{% if request.htmx %}<div id="avisos" hx-swap-oob="innerHTML"><p class="sr-only">O pedido foi atualizado.</p></div>{% endif %}

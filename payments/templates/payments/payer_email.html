@@ -5,15 +5,15 @@
 {% block content %}
   <div class="pagina py-10 sm:py-16">
     <div class="flex max-w-md flex-col gap-6">
-      <h1 class="text-3xl sm:text-4xl">Pagar R$ {{ order.total }}</h1>
+      <h1 class="text-3xl sm:text-4xl">Pagar R$&nbsp;{{ order.total|floatformat:"2g" }}</h1>
 
       <form class="flex flex-col gap-6" method="post" action="{% url "payments:start" order.id %}" novalidate>
         {% csrf_token %}
         <div class="campo">
           <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
           {{ form.email }}
-          {{ form.email.errors }}
           <p class="ajuda" id="ajuda-email">O Mercado Pago pede um e-mail para abrir o pagamento. A loja não guarda.</p>
+          {{ form.email.errors }}
         </div>
         <button class="botao botao-principal" type="submit">Ir para o Mercado Pago</button>
       </form>

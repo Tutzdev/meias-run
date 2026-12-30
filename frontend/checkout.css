@@ -12,7 +12,7 @@
   }
 
   .compra-item {
-    @apply border-linha grid grid-cols-[5.5rem_1fr_auto] gap-x-4 gap-y-3 border-b py-5 first:pt-0;
+    @apply border-linha grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b py-5 first:pt-0 min-[22.5rem]:grid-cols-[5.5rem_minmax(0,1fr)];
   }
 
   .compra-item-foto {
@@ -21,6 +21,10 @@
 
   .compra-item-foto .desenho {
     @apply flex h-full justify-center px-2;
+  }
+
+  .compra-item-topo {
+    @apply flex flex-wrap justify-between gap-x-4 gap-y-1;
   }
 
   .compra-item-nome {
@@ -32,11 +36,11 @@
   }
 
   .compra-item-acoes {
-    @apply col-span-2 flex items-end justify-between gap-3;
+    @apply flex items-end justify-between gap-3 self-end;
   }
 
   .passo {
-    @apply border-linha flex items-center rounded-full border-2;
+    @apply border-contorno flex items-center rounded-full border-2;
   }
 
   .passo button {
@@ -130,7 +134,7 @@
   }
 
   .opcao {
-    @apply border-linha flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-3 has-checked:border-pista;
+    @apply border-contorno flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-3 has-checked:border-pista;
   }
 
   .opcao input,
@@ -187,6 +191,10 @@
 
   .situacao .botao {
     @apply min-h-14 px-8 text-lg;
+  }
+
+  .situacao .botao-contorno {
+    @apply hover:bg-pista-escura border-2 border-current;
   }
 
   .situacao::after {
