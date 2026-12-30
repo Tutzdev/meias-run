@@ -1,0 +1,33 @@
+{% load l10n %}
+<li class="compra-item">
+  <a class="compra-item-foto" href="{{ product.get_absolute_url }}?cor={{ colorway.id|unlocalize }}" tabindex="-1" aria-hidden="true">
+    {% include "catalog/_picture.html" %}
+  </a>
+
+  <div class="compra-item-dados">
+    <a class="compra-item-nome" href="{{ product.get_absolute_url }}?cor={{ colorway.id|unlocalize }}">{{ product.name }}</a>
+    <p class="ajuda">{{ colorway.name }}<br>{{ line.variant.get_size_display }}</p>
+  </div>
+
+  <p class="compra-item-subtotal">R$&nbsp;{{ line.subtotal|floatformat:"2g" }}</p>
+
+  <div class="compra-item-acoes">
+    <form class="passo" method="post" action="{% url "cart:update" %}" hx-post="{% url "cart:update" %}">
+      {% csrf_token %}
+      <input type="hidden" name="variant" value="{{ line.variant.id|unlocalize }}">
+      <button id="menos-{{ line.variant.id|unlocalize }}" name="quantity" value="{{ line.quantity|add:"-1"|unlocalize }}" aria-label="Tirar um par de {{ product.name }} {{ colorway.name }}"{% if line.quantity == 1 %} disabled{% endif %}>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="passo-valor"><span class="sr-only">Quantidade: </span>{{ line.quantity }}</span>
+      <button id="mais-{{ line.variant.id|unlocalize }}" name="quantity" value="{{ line.quantity|add:"1"|unlocalize }}" aria-label="Mais um par de {{ product.name }} {{ colorway.name }}"{% if not line.can_increase %} disabled{% endif %}>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+
+    <form method="post" action="{% url "cart:remove" %}" hx-post="{% url "cart:remove" %}">
+      {% csrf_token %}
+      <input type="hidden" name="variant" value="{{ line.variant.id|unlocalize }}">
+      <button class="compra-item-remover" aria-label="Remover {{ product.name }} {{ colorway.name }}">Remover</button>
+    </form>
+  </div>
+</li>

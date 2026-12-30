@@ -1,0 +1,72 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Finalizar pedido | Meias Run{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block scripts %}<script src="{% static 'js/checkout.js' %}" type="module"></script>{% endblock %}
+
+{% block content %}
+  <div class="pagina compra">
+    <h1 class="titulo">Finalizar pedido</h1>
+
+    <form class="compra-grade" method="post" action="{% url "orders:checkout" %}" novalidate data-finalizar>
+      {% csrf_token %}
+      {{ form.checkout_key }}
+      <input type="hidden" name="shown_total" value="{{ shown_total }}" autocomplete="off">
+
+      <div class="etapas">
+        {% if form.non_field_errors %}<div class="compra-erro" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+        <section class="etapa">
+          <h2>Seus dados</h2>
+          {% include "orders/_field.html" with field=form.customer_name %}
+          {% include "orders/_field.html" with field=form.customer_phone %}
+        </section>
+
+        <section class="etapa">
+          <h2 id="{{ form.fulfillment.auto_id }}_titulo">{{ form.fulfillment.label }}</h2>
+          <p>A entrega é em mãos, em {{ store_city }} ou onde o vendedor estiver. Não enviamos pelos Correios.</p>
+          {% include "orders/_choices.html" with field=form.fulfillment %}
+
+          <div class="encontro">
+            {% if form.meeting_point %}{% include "orders/_field.html" with field=form.meeting_point %}{% endif %}
+            {% include "orders/_field.html" with field=form.location_note %}
+          </div>
+        </section>
+
+        <section class="etapa">
+          <h2 id="{{ form.payment_method.auto_id }}_titulo">{{ form.payment_method.label }}</h2>
+          {% include "orders/_choices.html" with field=form.payment_method %}
+        </section>
+
+        <section class="etapa">
+          {% include "orders/_field.html" with field=form.customer_note %}
+        </section>
+      </div>
+
+      <section class="compra-resumo" aria-labelledby="resumo-titulo">
+        <div class="compra-resumo-topo">
+          <h2 id="resumo-titulo">Seu pedido</h2>
+          <a href="{% url "cart:detail" %}">Alterar</a>
+        </div>
+        <ul class="compra-resumo-itens">
+          {% for line in cart.lines %}
+            <li>
+              <span>{{ line.quantity }}x {{ line.variant.colorway.product.name }}<br><span class="ajuda">{{ line.variant.colorway.name }}, {{ line.variant.get_size_display }}</span></span>
+              <span>R$&nbsp;{{ line.subtotal|floatformat:"2g" }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="compra-resumo-total"><span>Total</span> <strong>R$&nbsp;{{ cart.total|floatformat:"2g" }}</strong></p>
+
+        <div class="aceite">
+          {{ form.accept_terms }}
+          <label for="{{ form.accept_terms.id_for_label }}">Li e aceito os <a href="{% url "store:terms" %}" target="_blank">termos de uso</a> e a <a href="{% url "store:privacy" %}" target="_blank">política de privacidade</a>.</label>
+          {{ form.accept_terms.errors }}
+        </div>
+
+        <button class="botao botao-principal">Fazer pedido</button>
+      </section>
+    </form>
+  </div>
+{% endblock %}

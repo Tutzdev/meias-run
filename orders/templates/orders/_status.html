@@ -1,0 +1,50 @@
+{% load order_items %}
+<div id="pedido"{% if stage == "paying" %} hx-get="{{ order.get_absolute_url }}?etapa={{ stage }}" hx-trigger="every 5s" hx-swap="outerHTML"{% endif %}>
+  <section class="situacao situacao-{{ stage }}">
+    <div class="pagina situacao-corpo">
+      {% include "orders/_next_step.html" %}
+    </div>
+  </section>
+
+  <div class="pagina">
+    <div class="pedido-corpo">
+      <p class="pedido-codigo">Pedido <strong>{{ order.code }}</strong></p>
+
+      <ul class="compra-resumo-itens">
+        {% for item in order.items.all %}
+          <li>
+            <span>{{ item.quantity }}x {{ item.product_name }}<br><span class="ajuda">{{ item.color_name }}, {{ item.size|size_label }}</span></span>
+            <span>R$&nbsp;{{ item.subtotal|floatformat:"2g" }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="compra-resumo-total"><span>Total</span> <strong>R$&nbsp;{{ order.total|floatformat:"2g" }}</strong></p>
+
+      <dl class="pedido-dados">
+        <div>
+          <dt>Entrega</dt>
+          <dd>
+            {{ order.get_fulfillment_display }}
+            {% if order.meeting_point %}<br>{{ order.meeting_point }}{% if order.meeting_point.details %} ({{ order.meeting_point.details }}){% endif %}{% endif %}
+            {% if order.location_note %}<br>{{ order.location_note }}{% endif %}
+          </dd>
+        </div>
+        <div>
+          <dt>Pagamento</dt>
+          <dd>{% if order.paid_at %}Pago em {{ order.paid_at|date:"j \d\e F, H:i"|lower }}{% else %}{{ order.get_payment_method_display }}{% endif %}</dd>
+        </div>
+        {% if order.customer_note %}
+          <div>
+            <dt>Observação</dt>
+            <dd>{{ order.customer_note|linebreaksbr }}</dd>
+          </div>
+        {% endif %}
+      </dl>
+
+      <p class="pedido-ajuda">
+        <a href="{{ contact_link }}" target="_blank" rel="noopener">Falar com o vendedor</a>
+        <a href="{% url "catalog:list" %}">Ver as meias</a>
+      </p>
+    </div>
+  </div>
+</div>

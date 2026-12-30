@@ -1,0 +1,8 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Pedido {{ order.code }} | Meias Run{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block scripts %}<script src="{% static 'js/checkout.js' %}" type="module"></script>{% endblock %}
+
+{% block content %}{% include "orders/_status.html" %}{% endblock %}

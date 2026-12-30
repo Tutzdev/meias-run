@@ -1,0 +1,11 @@
+{% extends "store/base.html" %}
+
+{% block title %}Carrinho | Meias Run{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+  <div class="pagina compra">
+    <h1 class="titulo">Carrinho</h1>
+    {% include "cart/_cart.html" %}
+  </div>
+{% endblock %}

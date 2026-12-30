@@ -1,1 +1,238 @@
+@layer components {
+  .compra {
+    @apply pt-8 pb-20 sm:pt-12;
+  }
 
+  .compra-grade {
+    @apply mt-6 grid gap-10 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-16;
+  }
+
+  .compra-erro {
+    @apply border-erro text-erro border-l-4 pl-4 font-semibold;
+  }
+
+  .compra-item {
+    @apply border-linha grid grid-cols-[5.5rem_1fr_auto] gap-x-4 gap-y-3 border-b py-5 first:pt-0;
+  }
+
+  .compra-item-foto {
+    @apply bg-mescla row-span-2 block h-28 overflow-clip;
+  }
+
+  .compra-item-foto .desenho {
+    @apply flex h-full justify-center px-2;
+  }
+
+  .compra-item-nome {
+    @apply font-display text-lg font-bold wrap-anywhere hover:underline;
+  }
+
+  .compra-item-subtotal {
+    @apply pt-0.5 font-semibold tabular-nums;
+  }
+
+  .compra-item-acoes {
+    @apply col-span-2 flex items-end justify-between gap-3;
+  }
+
+  .passo {
+    @apply border-linha flex items-center rounded-full border-2;
+  }
+
+  .passo button {
+    @apply disabled:text-linha hover:bg-mescla grid size-11 cursor-pointer place-items-center rounded-full disabled:cursor-not-allowed disabled:bg-transparent;
+  }
+
+  .passo svg {
+    @apply size-4;
+  }
+
+  .passo-valor {
+    @apply min-w-6 text-center font-semibold tabular-nums;
+  }
+
+  .compra-item-remover {
+    @apply text-suave min-h-11 cursor-pointer text-sm underline underline-offset-4 hover:text-tinta;
+  }
+
+  .compra-resumo {
+    @apply bg-mescla relative flex flex-col gap-4 px-5 pt-14 pb-6 lg:sticky lg:top-22;
+  }
+
+  .compra-resumo::before {
+    @apply bg-pista absolute inset-x-0 top-0 h-2;
+    box-shadow:
+      0 0.875rem 0 var(--color-listra),
+      0 1.75rem 0 var(--color-pista);
+    content: "";
+  }
+
+  .compra-resumo-topo {
+    @apply flex items-baseline justify-between gap-4;
+  }
+
+  .compra-resumo-topo h2 {
+    @apply text-xl;
+  }
+
+  .compra-resumo-topo a,
+  .compra-resumo-voltar,
+  .pedido-ajuda a {
+    @apply inline-flex min-h-11 items-center underline underline-offset-4;
+  }
+
+  .compra-resumo-voltar {
+    @apply self-center;
+  }
+
+  .compra-resumo-itens {
+    @apply flex flex-col gap-3;
+  }
+
+  .compra-resumo-itens li {
+    @apply flex justify-between gap-4;
+  }
+
+  .compra-resumo-itens li > span:last-child {
+    @apply shrink-0 tabular-nums;
+  }
+
+  .compra-resumo-total {
+    @apply flex items-baseline justify-between gap-4;
+  }
+
+  .compra-resumo-itens + .compra-resumo-total {
+    @apply border-tinta border-t-2 pt-4;
+  }
+
+  .compra-resumo-total strong {
+    @apply font-display text-2xl font-extrabold tabular-nums;
+  }
+
+  .compra-resumo-aviso {
+    @apply font-semibold;
+  }
+
+  .etapas {
+    @apply flex max-w-xl flex-col gap-10;
+  }
+
+  .etapa {
+    @apply flex flex-col gap-4;
+  }
+
+  .etapa h2 {
+    @apply text-xl;
+  }
+
+  .opcoes {
+    @apply flex flex-col gap-2.5;
+  }
+
+  .opcao {
+    @apply border-linha flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-3 has-checked:border-pista;
+  }
+
+  .opcao input,
+  .aceite input {
+    @apply accent-pista size-5 shrink-0;
+  }
+
+  .encontro {
+    @apply flex flex-col gap-4;
+  }
+
+  form:has([name="fulfillment"][value="pickup"]:checked) .encontro {
+    @apply hidden;
+  }
+
+  .aceite {
+    @apply grid grid-cols-[auto_1fr] gap-x-3 text-sm;
+  }
+
+  .aceite label {
+    @apply -my-2 py-2;
+  }
+
+  .aceite a {
+    @apply underline underline-offset-2;
+  }
+
+  .aceite .errorlist,
+  .etapa > .errorlist {
+    @apply text-erro col-span-2 mt-2 text-sm font-medium;
+  }
+
+  .situacao {
+    @apply bg-pista text-algodao relative overflow-clip;
+  }
+
+  .situacao-corpo {
+    @apply flex flex-col items-start gap-5 pt-10 pb-20 sm:pt-16 sm:pb-24;
+  }
+
+  .situacao h1 {
+    @apply text-4xl sm:text-6xl;
+    font-weight: 900;
+    font-stretch: 125%;
+  }
+
+  .situacao p {
+    @apply max-w-xl text-lg text-pretty;
+  }
+
+  .situacao .situacao-prazo {
+    @apply text-base;
+  }
+
+  .situacao .botao {
+    @apply min-h-14 px-8 text-lg;
+  }
+
+  .situacao::after {
+    @apply bg-algodao absolute inset-x-0 bottom-9 h-2;
+    box-shadow:
+      0 0.875rem 0 var(--color-listra),
+      0 1.75rem 0 var(--color-algodao);
+    content: "";
+  }
+
+  .situacao-cancelled,
+  .situacao-expired {
+    @apply bg-mescla text-tinta;
+  }
+
+  .situacao-cancelled::after,
+  .situacao-expired::after {
+    @apply hidden;
+  }
+
+  .situacao-cancelled .situacao-corpo,
+  .situacao-expired .situacao-corpo {
+    @apply pb-10 sm:pb-16;
+  }
+
+  .pedido-corpo {
+    @apply flex max-w-xl flex-col gap-5 pt-8 pb-20;
+  }
+
+  .pedido-codigo {
+    @apply text-lg;
+  }
+
+  .pedido-codigo strong {
+    @apply font-display font-extrabold;
+  }
+
+  .pedido-dados {
+    @apply flex flex-col gap-4 pt-3;
+  }
+
+  .pedido-dados dt {
+    @apply font-semibold;
+  }
+
+  .pedido-ajuda {
+    @apply flex flex-wrap gap-x-6;
+  }
+}

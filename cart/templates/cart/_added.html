@@ -1,0 +1,3 @@
+{% if cart.count %}<a class="botao botao-linha" href="{% url "cart:detail" %}">Ver carrinho</a>{% endif %}
+{% include "cart/_count.html" with oob=True %}
+{% include "store/_messages.html" with oob=True %}

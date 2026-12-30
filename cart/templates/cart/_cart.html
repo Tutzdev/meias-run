@@ -1,0 +1,27 @@
+<div id="carrinho" hx-target="this" hx-swap="outerHTML">
+  {% if cart.lines %}
+    <div class="compra-grade">
+      <ul class="compra-itens">
+        {% for line in cart.lines %}
+          {% include "cart/_line.html" with colorway=line.variant.colorway product=line.variant.colorway.product %}
+        {% endfor %}
+      </ul>
+
+      <section class="compra-resumo" aria-label="Resumo do carrinho">
+        <p class="compra-resumo-total"><span>Total</span> <strong>R$&nbsp;{{ cart.total|floatformat:"2g" }}</strong></p>
+        <p class="ajuda">Entrega em mãos, combinada no WhatsApp. Não enviamos pelos Correios.</p>
+        {% if store.accepting_orders or user.is_staff %}
+          <a class="botao botao-principal" href="{% url "orders:checkout" %}">Finalizar pedido</a>
+        {% else %}
+          <p class="compra-resumo-aviso">A loja ainda não está aberta para pedidos.</p>
+        {% endif %}
+        <a class="compra-resumo-voltar" href="{% url "catalog:list" %}">Escolher mais meias</a>
+      </section>
+    </div>
+  {% else %}
+    <div class="vazio">
+      <p>Seu carrinho está vazio.</p>
+      <a class="botao botao-principal" href="{% url "catalog:list" %}">Ver as meias</a>
+    </div>
+  {% endif %}
+</div>

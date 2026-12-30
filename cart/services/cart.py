@@ -21,25 +21,33 @@ class CartLine:
     def subtotal(self) -> Decimal:
         return self.unit_price * self.quantity
 
+    @property
+    def can_increase(self) -> bool:
+        return self.quantity < min(self.variant.stock, settings.ORDER_MAX_UNITS_PER_ITEM)
+
 
 class Cart:
     def __init__(self, session: SessionBase) -> None:
         self._session = session
 
     def add(self, variant_id: int, quantity: int = 1) -> None:
-        self.set_quantity(variant_id, self._quantities.get(str(variant_id), 0) + quantity)
+        self.set_quantity(variant_id, self.quantity_of(variant_id) + quantity)
 
     def set_quantity(self, variant_id: int, quantity: int) -> None:
         quantities = dict(self._quantities)
-        quantities.pop(str(variant_id), None)
 
         if quantity > 0:
             quantities[str(variant_id)] = min(quantity, settings.ORDER_MAX_UNITS_PER_ITEM)
+        else:
+            quantities.pop(str(variant_id), None)
 
         self._save(quantities)
 
+    def quantity_of(self, variant_id: int) -> int:
+        return self._quantities.get(str(variant_id), 0)
+
     def remove(self, variant_id: int) -> None:
-        self._save({key: value for key, value in self._quantities.items() if key != str(variant_id)})
+        self.set_quantity(variant_id, 0)
 
     def clear(self) -> None:
         self._save({})
