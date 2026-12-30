@@ -1,0 +1,24 @@
+{% extends "store/base.html" %}
+
+{% block title %}Pagar pedido {{ order.code }} | Meias Run{% endblock %}
+
+{% block content %}
+  <div class="pagina py-10 sm:py-16">
+    <div class="flex max-w-md flex-col gap-6">
+      <h1 class="text-3xl sm:text-4xl">Pagar R$ {{ order.total }}</h1>
+
+      <form class="flex flex-col gap-6" method="post" action="{% url "payments:start" order.id %}" novalidate>
+        {% csrf_token %}
+        <div class="campo">
+          <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+          {{ form.email }}
+          {{ form.email.errors }}
+          <p class="ajuda" id="ajuda-email">O Mercado Pago pede um e-mail para abrir o pagamento. A loja não guarda.</p>
+        </div>
+        <button class="botao botao-principal" type="submit">Ir para o Mercado Pago</button>
+      </form>
+
+      <a class="self-start py-3 underline" href="{{ order.get_absolute_url }}">Voltar para o pedido</a>
+    </div>
+  </div>
+{% endblock %}
