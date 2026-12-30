@@ -3,38 +3,29 @@
   {{ form.id }}
   <div class="cartela-corpo">
     {{ form.non_field_errors }}
+    <div class="cartela-topo">
+      <div class="cartela-previa">
+        <img class="cartela-foto" {% if form.initial.photo %}src="{{ form.initial.photo.url }}"{% else %}hidden{% endif %} alt="Foto desta cor">
+        <div class="cartela-desenho" id="desenho-{{ form.prefix }}">{% include "catalog/_sock.html" with colorway=form.preview uid=form.prefix %}</div>
+      </div>
+      <div class="cartela-arquivo">
+        <label class="botao botao-linha">
+          {% if form.initial.photo %}Trocar foto{% else %}Colocar foto{% endif %}
+          <input class="sr-only" type="file" name="{{ form.photo.html_name }}" accept="image/jpeg,image/png,image/webp" data-foto>
+        </label>
+        {% if form.initial.photo %}
+          <label class="marca"><input type="checkbox" name="{{ form.photo.html_name }}-clear" data-tirar-foto> Tirar a foto</label>
+        {% else %}
+          <p class="ajuda cartela-sem-foto">Sem foto, o site mostra o desenho.</p>
+        {% endif %}
+        {{ form.photo.errors }}
+      </div>
+    </div>
+
     <div class="campo">
       <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
       {{ form.name }}
       {{ form.name.errors }}
-    </div>
-
-    <fieldset class="cartela-visual" hx-get="{% url 'panel:sock_preview' %}" hx-trigger="input delay:150ms" hx-include="this" hx-vals='{"prefix": "{{ form.prefix }}"}' hx-target="find .cartela-desenho" hx-sync="this:replace">
-      <legend class="sr-only">Desenho da meia</legend>
-      <div class="cartela-previa">
-        <img class="cartela-foto" {% if form.initial.photo %}src="{{ form.initial.photo.url }}"{% else %}hidden{% endif %} alt="Foto desta cor">
-        <div class="cartela-desenho">{% include "catalog/_sock.html" with colorway=form.preview uid=form.prefix %}</div>
-      </div>
-      <div class="cartela-tintas">
-        <label class="tinta">{{ form.base_color }}<span>{{ form.base_color.label }}</span></label>
-        <label class="tinta">{{ form.accent_color }}<span>{{ form.accent_color.label }}</span></label>
-      </div>
-      <p class="ajuda col-span-2">As duas cores aparecem na bolinha que o cliente toca para escolher.</p>
-      <div class="campo col-span-2"><label for="{{ form.pattern.id_for_label }}">{{ form.pattern.label }}</label>{{ form.pattern }}{{ form.pattern.errors }}</div>
-      <div class="campo col-span-2"><label for="{{ form.height.id_for_label }}">{{ form.height.label }}</label>{{ form.height }}{{ form.height.errors }}</div>
-    </fieldset>
-
-    <div class="cartela-arquivo">
-      <label class="botao botao-linha">
-        {% if form.initial.photo %}Trocar foto{% else %}Escolher foto{% endif %}
-        <input class="sr-only" type="file" name="{{ form.photo.html_name }}" accept="image/jpeg,image/png,image/webp" data-foto>
-      </label>
-      {% if form.initial.photo %}
-        <label class="marca"><input type="checkbox" name="{{ form.photo.html_name }}-clear" data-tirar-foto> Tirar a foto</label>
-      {% else %}
-        <p class="ajuda">Sem foto, o site mostra o desenho.</p>
-      {% endif %}
-      {{ form.photo.errors }}
     </div>
 
     <fieldset class="grade">
@@ -48,6 +39,20 @@
         </div>
       {% endfor %}
     </fieldset>
+
+    <details class="extras"{% if form.base_color.errors or form.accent_color.errors or form.pattern.errors or form.height.errors %} open{% endif %}>
+      <summary>Cores da bolinha e desenho</summary>
+      <fieldset class="extras-corpo" data-tintas{% if form.instance.pk %} data-escolhidas{% endif %} hx-get="{% url 'panel:sock_preview' %}" hx-trigger="input delay:150ms" hx-include="this" hx-vals='{"prefix": "{{ form.prefix }}"}' hx-target="#desenho-{{ form.prefix }}" hx-sync="this:replace">
+        <legend class="sr-only">Cores e desenho da meia</legend>
+        <p class="ajuda">A bolinha é onde o cliente toca para escolher a cor. Ao colocar uma foto, o painel tenta acertar as duas cores sozinho.</p>
+        <div class="cartela-tintas">
+          <label class="tinta">{{ form.base_color }}<span>{{ form.base_color.label }}</span></label>
+          <label class="tinta">{{ form.accent_color }}<span>{{ form.accent_color.label }}</span></label>
+        </div>
+        <div class="campo"><label for="{{ form.pattern.id_for_label }}">{{ form.pattern.label }}</label>{{ form.pattern }}{{ form.pattern.errors }}</div>
+        <div class="campo"><label for="{{ form.height.id_for_label }}">{{ form.height.label }}</label>{{ form.height }}{{ form.height.errors }}</div>
+      </fieldset>
+    </details>
   </div>
 
   <label class="cartela-tirar">

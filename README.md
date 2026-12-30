@@ -12,7 +12,7 @@ Online store built for a real client who sells socks in person in Volta Redonda,
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-1f3fd6?style=flat-square&logo=postgresql&logoColor=white)
 ![HTMX](https://img.shields.io/badge/HTMX-2-1f3fd6?style=flat-square&logo=htmx&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-1f3fd6?style=flat-square&logo=tailwindcss&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-601_tests-1f3fd6?style=flat-square&logo=pytest&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-608_tests-1f3fd6?style=flat-square&logo=pytest&logoColor=white)
 
 **Live:** https://meiasrun.187-127-28-99.sslip.io (sample products until the owner opens the shop)
 
@@ -150,7 +150,7 @@ python manage.py runserver 8085
 pytest
 ```
 
-601 tests against a real PostgreSQL, including the races: last pair, double submit, cancel against expire, payment against expire, stock edit against sale, and repeated webhooks.
+608 tests against a real PostgreSQL, including the races: last pair, double submit, cancel against expire, payment against expire, stock edit against sale, and repeated webhooks.
 
 ## Operations
 

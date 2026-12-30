@@ -17,6 +17,8 @@ from panel.forms.products import (
     ProductForm,
     SockForm,
     StockForm,
+    copied_colorway,
+    copied_product,
 )
 from panel.services.products import HeldByOpenOrders, delete_product, save_product
 from panel.services.stock import StockSurprise, apply_edits, reserved_units
@@ -35,7 +37,15 @@ def product_list(request: HttpRequest) -> HttpResponse:
 @staff_required
 @require_form_method
 def product_create(request: HttpRequest) -> HttpResponse:
-    return _product_form(request, Product())
+    source = _find_copied(request.GET.get("copiar", ""))
+
+    if request.method == "POST" or source is None:
+        return _product_form(request, Product())
+
+    form = ProductForm(instance=Product(), initial=copied_product(source))
+    colorways = ColorwayFormSet(instance=Product(), prefix=COLORWAY_PREFIX, initial=[copied_colorway(source)])
+    context = _form_context(form, colorways, has_photos=False) | {"copied_from": source}
+    return render(request, "panel/product_form.html", context)
 
 
 @staff_required
@@ -161,6 +171,10 @@ def _form_context(form: ProductForm, colorways: BaseColorwayFormSet, has_photos:
         "can_add": colorways.total_form_count() < MAX_COLORWAYS,
         "must_pick_photos_again": has_photos,
     }
+
+
+def _find_copied(product_id: str) -> Product | None:
+    return Product.objects.filter(id=product_id).first() if product_id.isdecimal() else None
 
 
 def _listed_products() -> QuerySet[Product]:

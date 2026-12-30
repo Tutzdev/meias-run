@@ -320,3 +320,43 @@ def test_the_preview_draws_the_chosen_colors(admin_client):
 
     assert "#112233" in page and "#445566" in page
     assert admin_client.get(reverse("panel:sock_preview"), query | {"cores-0-base_color": "x"}).status_code == 400
+
+
+def test_copying_a_product_brings_everything_but_name_colors_and_stock(admin_client):
+    source = make_product(name="Raia", price=Decimal("24.90"), description="Cano longo.")
+    make_variant(product=source, stock=7, height="high", pattern="stripes")
+
+    context = admin_client.get(CREATE_URL, {"copiar": source.id}).context
+    colorway = context["colorways"].forms[0]
+
+    assert context["form"]["price"].value() == Decimal("24.90")
+    assert context["form"]["description"].value() == "Cano longo."
+    assert context["form"]["category"].value() == source.category_id
+    assert context["form"]["name"].value() in (None, "")
+    assert (colorway["pattern"].value(), colorway["height"].value()) == ("stripes", "high")
+    assert colorway["stock_medium"].value() is None
+
+
+def test_a_copy_is_saved_as_a_new_product(admin_client):
+    source = make_product(name="Raia")
+    make_variant(product=source)
+
+    admin_client.post(f"{CREATE_URL}?copiar={source.id}", product_data(new_color(), name="Raia curta"))
+
+    assert set(Product.objects.values_list("name", flat=True)) == {"Raia", "Raia curta"}
+
+
+@pytest.mark.parametrize("unknown", ["999999", "abc", "", "-1"])
+def test_copying_an_unknown_product_opens_an_empty_form(admin_client, unknown):
+    response = admin_client.get(CREATE_URL, {"copiar": unknown})
+
+    assert response.status_code == 200
+    assert "copied_from" not in response.context
+
+
+def test_a_new_product_starts_in_the_first_category(admin_client):
+    category = make_product().category
+
+    form = admin_client.get(CREATE_URL).context["form"]
+
+    assert form["category"].value() == category.id

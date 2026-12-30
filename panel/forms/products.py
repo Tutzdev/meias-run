@@ -48,7 +48,7 @@ class ProductForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         if not self.instance.pk:
-            self.initial["category"] = Category.objects.first()
+            self.initial["category"] = self.initial["category"] or Category.objects.first()
 
     def clean(self) -> dict[str, object]:
         cleaned = super().clean()
@@ -59,6 +59,15 @@ class ProductForm(forms.ModelForm):
             self.add_error("new_category", "Escolha uma categoria ou escreva o nome de uma nova.")
 
         return cleaned
+
+
+def copied_product(source: Product) -> dict[str, object]:
+    return {name: getattr(source, name) for name in ("price", "category", "description", "composition")}
+
+
+def copied_colorway(source: Product) -> dict[str, object]:
+    colorway = source.colorways.first()
+    return {"pattern": colorway.pattern, "height": colorway.height} if colorway else {}
 
 
 class SockForm(forms.ModelForm):

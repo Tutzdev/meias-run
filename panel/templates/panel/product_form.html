@@ -1,10 +1,12 @@
 {% extends "panel/base.html" %}
+{% load l10n %}
 {% block title %}{% if product.pk %}Editar meia{% else %}Nova meia{% endif %}{% endblock %}
 {% block content %}
   <a class="voltar" href="{% url 'panel:products' %}">Voltar para as meias</a>
   <h1>{% if product.pk %}Editar meia{% else %}Nova meia{% endif %}</h1>
+  {% if copied_from %}<p class="ajuda">Preço, categoria e descrição vieram de {{ copied_from.name }}. Falta o nome, a foto e o estoque.</p>{% endif %}
 
-  <form class="editor" method="post" enctype="multipart/form-data" novalidate>
+  <form class="editor" method="post" enctype="multipart/form-data" novalidate data-editor>
     {% csrf_token %}
     {{ colorways.management_form }}
 
@@ -26,10 +28,6 @@
         {% include "panel/_field.html" with field=form.category %}
         <div class="categoria-nova">{% include "panel/_field.html" with field=form.new_category %}</div>
       </div>
-      {% include "panel/_field.html" with field=form.description %}
-      {% include "panel/_field.html" with field=form.composition %}
-      {% include "panel/_switch.html" with field=form.is_active %}
-      {% include "panel/_switch.html" with field=form.is_featured %}
     </section>
 
     <section class="editor-cores" aria-labelledby="titulo-cores">
@@ -41,10 +39,21 @@
       {% include "panel/_add_colorway.html" %}
     </section>
 
+    <details class="extras editor-dados"{% if form.description.errors or form.composition.errors %} open{% endif %}>
+      <summary>Descrição e outras opções</summary>
+      <div class="extras-corpo">
+        {% include "panel/_field.html" with field=form.description %}
+        {% include "panel/_field.html" with field=form.composition %}
+        {% include "panel/_switch.html" with field=form.is_active %}
+        {% include "panel/_switch.html" with field=form.is_featured %}
+      </div>
+    </details>
+
     <div class="salvar"><button class="botao botao-principal">Salvar meia</button></div>
   </form>
 
   {% if product.pk %}
+    <p class="copiar"><a class="botao botao-linha" href="{% url 'panel:product_create' %}?copiar={{ product.pk|unlocalize }}">Criar outra parecida</a></p>
     {% url 'panel:product_delete' product.pk as action %}
     {% include "panel/_confirm.html" with label="Apagar esta meia" button="Sim, apagar para sempre" explanation="A meia, as cores e as fotos somem de vez. Os pedidos antigos continuam guardados. Se ela só acabou, prefira desligar “Aparece no site”." %}
   {% endif %}

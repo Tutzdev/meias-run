@@ -1,3 +1,5 @@
+import { readSockColors } from "./photo-colors.js";
+
 const MAX_SIDE = 1600;
 const JPEG_QUALITY = 0.9;
 
@@ -64,7 +66,45 @@ function pickPhoto(input) {
   }
 
   showPhoto(card, URL.createObjectURL(file));
+  paintFromPhoto(card, file);
   lightenUpload(input);
+}
+
+async function paintFromPhoto(card, file) {
+  const paints = card.querySelector("[data-tintas]");
+
+  if ("escolhidas" in paints.dataset) {
+    return;
+  }
+
+  const colors = await readSockColors(file).catch(() => null);
+
+  if (!colors || "escolhidas" in paints.dataset) {
+    return;
+  }
+
+  const [base, accent] = paints.querySelectorAll("input[type=color]");
+  base.value = colors.base;
+  accent.value = colors.accent;
+  base.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function requireStock(card, isRemoved) {
+  const sizes = [...card.querySelectorAll(".grade input[type=number]")];
+  const isMissing = !isRemoved && sizes.every((input) => input.value === "" && input.validity.valid);
+  sizes[0].setCustomValidity(isMissing ? "Coloque quantos pares você tem em pelo menos um tamanho." : "");
+}
+
+function isComplete(form) {
+  form.elements.new_category.required = form.elements.category.value === "";
+
+  for (const card of form.querySelectorAll(".cartela")) {
+    const isRemoved = card.querySelector(".cartela-tirar input").checked;
+    card.querySelector("input[type=text]").required = !isRemoved;
+    requireStock(card, isRemoved);
+  }
+
+  return form.reportValidity();
 }
 
 function togglePhotoRemoval(checkbox) {
@@ -114,7 +154,26 @@ document.addEventListener("click", ({ target }) => {
   }
 });
 
-document.addEventListener("submit", ({ target, submitter }) => {
+document.addEventListener("input", ({ target, isTrusted }) => {
+  const paints = target.closest("[data-tintas]");
+
+  if (paints && isTrusted && target.type === "color") {
+    paints.dataset.escolhidas = "";
+  }
+
+  if (target.matches(".grade input")) {
+    target.closest(".grade").querySelector("input").setCustomValidity("");
+  }
+});
+
+document.addEventListener("submit", (event) => {
+  const { target, submitter } = event;
+
+  if (target.matches("[data-editor]") && !isComplete(target)) {
+    event.preventDefault();
+    return;
+  }
+
   lastSubmitter = submitter?.id ?? "";
   setSending(target, true);
 });
