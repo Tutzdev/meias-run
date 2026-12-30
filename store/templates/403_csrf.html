@@ -1,0 +1,9 @@
+{% extends "store/base.html" %}
+{% block title %}A página expirou | Meias Run{% endblock %}
+{% block content %}
+  <section class="pagina vazio vazio-pagina">
+    <h1 class="titulo">A página ficou aberta tempo demais</h1>
+    <p>Volte, atualize a página e envie de novo. Se continuar, verifique se o navegador aceita cookies.</p>
+    <a class="botao botao-principal" href="{% url "catalog:home" %}">Ir para o início</a>
+  </section>
+{% endblock %}

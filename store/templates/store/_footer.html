@@ -1,1 +1,23 @@
-<footer class="pagina py-10"><a href="{% url "store:terms" %}">Termos de uso</a></footer>
+{% load whatsapp %}
+<footer class="rodape">
+  <div class="pagina rodape-linha">
+    <div class="rodape-loja">
+      <p class="rodape-cidade">Meias entregues em mãos em {{ store_city }}.</p>
+      {% if store.seller_name or store.seller_document or store.seller_address or store.seller_email %}
+        <address>
+          {% if store.seller_name %}<span>{{ store.seller_name }}</span>{% endif %}
+          {% if store.seller_document %}<span>CPF ou CNPJ {{ store.seller_document }}</span>{% endif %}
+          {% if store.seller_address %}<span>{{ store.seller_address }}</span>{% endif %}
+          {% if store.seller_email %}<a href="mailto:{{ store.seller_email }}">{{ store.seller_email }}</a>{% endif %}
+        </address>
+      {% endif %}
+    </div>
+    <nav class="rodape-menu" aria-label="Rodapé">
+      <a href="{% whatsapp_contact_link %}" rel="noopener">Falar no WhatsApp</a>
+      <a href="{% url "store:how_it_works" %}">Como funciona</a>
+      <a href="{% url "store:terms" %}">Termos de uso</a>
+      <a href="{% url "store:privacy" %}">Privacidade</a>
+      <a class="rodape-painel" href="{% url "panel:login" %}">Entrar no painel</a>
+    </nav>
+  </div>
+</footer>

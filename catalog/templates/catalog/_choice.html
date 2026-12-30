@@ -1,0 +1,66 @@
+{% load l10n %}
+<article id="escolha" class="escolha">
+  <div class="palco">
+    <div class="palco-meia">
+      {% if not page.colorway.photo %}{% include "catalog/_lanes.html" with colorway=page.colorway %}{% endif %}
+      {% include "catalog/_picture.html" with colorway=page.colorway eager=True described=True %}
+    </div>
+  </div>
+
+  <div class="ficha">
+    <h1 class="titulo">{{ page.product.name }}</h1>
+    <p class="ficha-preco">R$&nbsp;{{ page.product.price|floatformat:"2g" }} <span>o par</span></p>
+    {% if page.product.description %}<p class="ficha-descricao">{{ page.product.description|linebreaksbr }}</p>{% endif %}
+
+    <div class="ficha-cores" hx-target="#escolha" hx-swap="outerHTML transition:true show:none" hx-include="#comprar [name=variant]:checked, #comprar [name=quantity]">
+      <p class="rotulo" id="cor-atual">Cor: <span>{{ page.colorway.name }}</span></p>
+      {% if page.colorways|length > 1 %}
+        <ul class="cores" aria-labelledby="cor-atual">
+          {% for colorway in page.colorways %}
+            {% with id=colorway.id|unlocalize %}
+              <li>
+                <a id="cor-{{ id }}" class="cor" href="?cor={{ id }}" hx-get="{{ page.product.get_absolute_url }}?cor={{ id }}" hx-push-url="{{ page.product.get_absolute_url }}?cor={{ id }}" aria-label="{{ colorway.name }}"{% if colorway == page.colorway %} aria-current="true"{% endif %}>
+                  {% include "catalog/_swatch.html" %}
+                </a>
+              </li>
+            {% endwith %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+
+    {% if page.is_available %}
+      <form id="comprar" class="comprar" method="post" action="{% url "cart:add" %}" hx-post="{% url "cart:add" %}" hx-target="#adicionado" hx-disabled-elt="find button">
+        {% csrf_token %}
+        <fieldset>
+          <legend class="rotulo">Tamanho</legend>
+          <div class="tamanhos">
+            {% for size in page.sizes %}
+              <label class="tamanho">
+                <input type="radio" name="variant" value="{{ size.variant.id|unlocalize }}" required{% if size.is_selected %} checked{% endif %}{% if not size.is_available %} disabled{% endif %}>
+                <span class="tamanho-numero">{{ size.variant.get_size_display }}</span>
+                {% if not size.is_available %}<span class="tamanho-nota">Esgotado</span>{% elif size.has_last_pairs %}<span class="tamanho-nota">Últimos pares</span>{% endif %}
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="comprar-linha">
+          <div class="campo comprar-pares">
+            <label for="quantidade">Pares</label>
+            <select id="quantidade" name="quantity" autocomplete="off">
+              {% for quantity in quantities %}
+                <option value="{{ quantity }}"{% if quantity == chosen_quantity %} selected{% endif %}>{{ quantity }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button class="botao botao-principal" type="submit">Colocar no carrinho</button>
+        </div>
+        <div id="adicionado" class="adicionado"></div>
+        <p class="ficha-entrega">Depois do pedido, você combina no WhatsApp onde receber as meias em {{ store_city }}.</p>
+      </form>
+    {% else %}
+      <p class="ficha-esgotada">{% if page.has_other_colors %}Esta cor esgotou. Escolha outra acima.{% else %}Esta meia esgotou.{% endif %}</p>
+    {% endif %}
+    {% if page.product.composition %}<p class="ficha-composicao">Composição: {{ page.product.composition }}</p>{% endif %}
+  </div>
+</article>

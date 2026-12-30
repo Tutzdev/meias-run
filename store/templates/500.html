@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Erro no site | Meias Run</title>
+    <link rel="icon" href="{% static 'brand/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  </head>
+  <body>
+    <main class="pagina vazio vazio-pagina">
+      <img src="{% static 'brand/logo.svg' %}" alt="Meias Run" width="221" height="32">
+      <h1 class="titulo">O site teve um problema</h1>
+      <p>Espere um minuto e tente de novo. Se você estava fechando um pedido, confira o carrinho antes de enviar outra vez.</p>
+      <a class="botao botao-principal" href="/">Ir para o início</a>
+    </main>
+  </body>
+</html>

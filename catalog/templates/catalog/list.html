@@ -1,0 +1,11 @@
+{% extends "store/base.html" %}
+{% block title %}Meias à venda | Meias Run{% endblock %}
+{% block content %}
+  <div class="pagina lista">
+    <div class="lista-topo">
+      <h1 class="titulo">Meias</h1>
+      <p id="contagem" class="ajuda" role="status">{% include "catalog/_count.html" %}</p>
+    </div>
+    {% include "catalog/_results.html" %}
+  </div>
+{% endblock %}

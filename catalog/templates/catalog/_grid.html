@@ -1,0 +1,5 @@
+<ul class="varal">
+  {% for card in cards %}
+    <li>{% include "catalog/_card.html" with eager=forloop.first %}</li>
+  {% endfor %}
+</ul>

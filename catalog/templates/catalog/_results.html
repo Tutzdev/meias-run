@@ -1,0 +1,26 @@
+<div id="resultados" class="resultados">
+  <nav class="filtros" aria-label="Filtrar meias" hx-target="#resultados" hx-swap="outerHTML transition:true show:none" hx-push-url="true">
+    {% for group, links in filter_groups %}
+      <ul class="filtro" aria-label="{{ group }}">
+        {% for link in links %}
+          <li><a id="filtro-{{ link.key }}" href="{{ link.url }}" hx-get="{{ link.url }}"{% if link.is_active %} aria-current="true"{% endif %}>{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </nav>
+  {% if cards %}
+    {% include "catalog/_grid.html" %}
+  {% elif filters.is_empty %}
+    <div class="vazio">
+      <h2>As meias ainda não chegaram</h2>
+      <p>Assim que o vendedor cadastrar os primeiros pares, eles aparecem aqui.</p>
+    </div>
+  {% else %}
+    <div class="vazio">
+      <h2>Nenhuma meia com esses filtros</h2>
+      <p>Tente outro tamanho ou veja todas.</p>
+      <a class="botao botao-principal" href="{% url "catalog:list" %}">Ver todas as meias</a>
+    </div>
+  {% endif %}
+</div>
+{% if request.htmx %}<p id="contagem" hx-swap-oob="innerHTML">{% include "catalog/_count.html" %}</p>{% endif %}

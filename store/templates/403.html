@@ -1,0 +1,9 @@
+{% extends "store/base.html" %}
+{% block title %}Sem acesso | Meias Run{% endblock %}
+{% block content %}
+  <section class="pagina vazio vazio-pagina">
+    <h1 class="titulo">Você não tem acesso a esta página</h1>
+    <p>Se você cuida da loja, entre no painel com a sua conta.</p>
+    <a class="botao botao-principal" href="{% url "catalog:home" %}">Ir para o início</a>
+  </section>
+{% endblock %}

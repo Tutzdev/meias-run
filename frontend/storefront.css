@@ -1,1 +1,538 @@
+@view-transition {
+  navigation: auto;
+}
 
+@keyframes correr {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes calcar {
+  from {
+    transform: scaleY(0.86);
+  }
+}
+
+@keyframes chegar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes esticar {
+  from {
+    font-stretch: 50%;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-saida);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  main {
+    min-height: 60dvh;
+  }
+
+  main:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+@layer components {
+  .pular {
+    @apply bg-listra text-tinta absolute left-4 z-10 -translate-y-20 rounded-full px-5 py-3 font-semibold focus:translate-y-4;
+  }
+
+  .titulo {
+    @apply text-4xl wrap-anywhere sm:text-5xl;
+  }
+
+  .rotulo {
+    @apply font-semibold;
+  }
+
+  .faixa-aviso {
+    @apply bg-tinta text-algodao px-5 py-2.5 text-center text-sm text-balance;
+  }
+
+  .topo {
+    @apply bg-pista text-algodao sticky top-0 z-20;
+    view-transition-name: topo;
+  }
+
+  .topo-linha {
+    @apply flex min-h-16 items-center justify-between gap-1 sm:gap-4;
+  }
+
+  .topo-marca {
+    @apply flex min-h-11 shrink-0 items-center;
+  }
+
+  .topo-marca img {
+    @apply h-6 w-auto sm:h-8;
+  }
+
+  .topo-menu {
+    @apply flex items-center gap-1 text-base font-medium sm:gap-3;
+  }
+
+  .topo-menu > a {
+    @apply flex min-h-11 items-center px-2.5 underline-offset-8 hover:underline;
+    text-decoration-thickness: 3px;
+  }
+
+  .topo-menu > a[aria-current] {
+    @apply decoration-listra underline;
+  }
+
+  .topo-menu > .topo-carrinho {
+    @apply relative -mr-2.5 gap-2;
+  }
+
+  .topo-sacola {
+    @apply sm:hidden;
+  }
+
+  .topo-carrinho-nome {
+    @apply max-sm:sr-only;
+  }
+
+  .topo-contagem {
+    @apply bg-listra text-tinta font-display inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-base font-extrabold max-sm:absolute max-sm:top-0 max-sm:left-7 max-sm:h-6 max-sm:min-w-6 max-sm:px-1 max-sm:text-sm;
+  }
+
+  .topo-contagem[hidden] {
+    @apply hidden;
+  }
+
+  .avisos-flutuante {
+    @apply sticky top-16 z-10 h-0;
+  }
+
+  .aviso {
+    @apply bg-listra text-tinta px-5 py-3 text-center font-semibold;
+  }
+
+  .aviso-erro {
+    @apply bg-erro text-algodao;
+  }
+
+  .rodape {
+    @apply border-pista mt-auto border-t-8 py-10;
+  }
+
+  .rodape-linha {
+    @apply flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between;
+  }
+
+  .rodape-cidade {
+    @apply font-semibold;
+  }
+
+  .rodape-loja address {
+    @apply text-suave mt-2 flex flex-col text-sm not-italic;
+  }
+
+  .rodape-menu {
+    @apply flex flex-wrap gap-x-6;
+  }
+
+  .rodape-menu a {
+    @apply inline-flex min-h-11 items-center underline-offset-4 hover:underline;
+  }
+
+  .rodape-menu .rodape-painel {
+    @apply text-suave text-sm;
+  }
+
+  .abertura {
+    @apply bg-pista text-algodao relative overflow-clip;
+  }
+
+  .abertura-texto {
+    @apply px-5 pt-6 pb-2 sm:px-8;
+    container-type: inline-size;
+  }
+
+  .abertura-titulo {
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+  }
+
+  .elastico {
+    @apply block whitespace-nowrap;
+    font-size: 16.6cqi;
+    animation: esticar 900ms var(--ease-elastico) both;
+  }
+
+  .elastico-1 {
+    font-stretch: 135.3%;
+  }
+
+  .elastico-2 {
+    font-stretch: 108.9%;
+  }
+
+  .elastico-3 {
+    font-stretch: 123.7%;
+  }
+
+  .elastico-4 {
+    font-stretch: 98.9%;
+  }
+
+  .abertura-apoio {
+    @apply mt-5 mb-5 max-w-md text-lg text-pretty;
+  }
+
+  .abertura-arte {
+    @apply mx-auto mt-6 block h-80 w-auto overflow-visible;
+  }
+
+  .raia {
+    stroke-dasharray: 1;
+    animation: correr 1700ms cubic-bezier(0.3, 0.2, 0.2, 1) both;
+  }
+
+  .raia-meio {
+    animation-duration: 1450ms;
+  }
+
+  .abertura-meia {
+    transform-origin: 50% 40px;
+    animation: calcar 700ms var(--ease-elastico) both;
+  }
+
+  .vitrine {
+    @apply pt-10 sm:pt-14;
+  }
+
+  .varal {
+    @apply grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4;
+  }
+
+  .peca {
+    @apply block;
+  }
+
+  .peca-palco {
+    @apply bg-mescla relative block aspect-4/5 overflow-clip;
+  }
+
+  .peca-palco .desenho {
+    @apply absolute inset-0 px-[2%];
+    transform-origin: bottom;
+    transition: transform 420ms var(--ease-elastico);
+  }
+
+  .desenho svg {
+    @apply h-full w-full;
+  }
+
+  .foto {
+    @apply h-full w-full object-cover;
+  }
+
+  .peca-dados {
+    @apply mt-3 flex flex-col justify-between gap-x-3 sm:flex-row sm:items-baseline;
+  }
+
+  .peca-nome {
+    @apply font-display min-w-0 text-lg font-bold wrap-anywhere;
+  }
+
+  .peca-preco {
+    @apply tabular-nums;
+  }
+
+  .peca-cores {
+    @apply mt-2 flex flex-wrap gap-1.5;
+  }
+
+  .amostra {
+    @apply size-5;
+  }
+
+  .peca-esgotada .peca-palco {
+    @apply opacity-45;
+  }
+
+  .peca-esgotada .peca-preco {
+    @apply text-suave font-semibold;
+  }
+
+  @media (hover: hover) {
+    .peca:hover .desenho {
+      transform: scaleY(1.04);
+    }
+
+    .peca:hover .peca-nome {
+      @apply underline decoration-3 underline-offset-4;
+    }
+  }
+
+  .combinado {
+    @apply pt-20 pb-20 sm:pt-24;
+  }
+
+  .combinado h2 {
+    @apply text-3xl sm:text-4xl;
+  }
+
+  .combinado-texto {
+    @apply mt-4 max-w-2xl text-xl text-pretty;
+  }
+
+  .combinado-lugares {
+    @apply mt-8 flex max-w-2xl flex-col gap-3;
+  }
+
+  .lista {
+    @apply pt-10 pb-20;
+  }
+
+  .lista-topo {
+    @apply flex items-baseline justify-between gap-4;
+  }
+
+  .resultados {
+    view-transition-name: resultados;
+  }
+
+  .filtros {
+    @apply mt-5 mb-8 flex flex-col;
+  }
+
+  .filtro {
+    @apply flex flex-wrap gap-x-5;
+  }
+
+  .filtro a {
+    @apply text-suave hover:text-tinta relative inline-flex min-h-11 items-center;
+  }
+
+  .filtro a[aria-current] {
+    @apply text-tinta font-semibold;
+  }
+
+  .filtro a[aria-current]::after {
+    @apply bg-pista absolute inset-x-0 bottom-1.5 h-1;
+    content: "";
+  }
+
+  .vazio {
+    @apply flex flex-col items-start gap-4 py-10;
+  }
+
+  .vazio h2 {
+    @apply text-2xl;
+  }
+
+  .vazio-pagina {
+    @apply py-20 sm:py-28;
+  }
+
+  .escolha {
+    @apply grid pb-20;
+  }
+
+  .palco {
+    @apply bg-mescla relative overflow-clip;
+    view-transition-name: palco;
+  }
+
+  .palco-raias {
+    @apply absolute inset-0 h-full w-full overflow-visible;
+  }
+
+  .palco-raia {
+    transform-origin: -400px 0;
+    animation: chegar 520ms var(--ease-saida) both;
+  }
+
+  .palco-meia {
+    @apply relative mx-auto h-[44svh] min-h-80;
+    aspect-ratio: 3 / 4;
+  }
+
+  .palco-meia .desenho {
+    @apply relative block h-full;
+    view-transition-name: meia;
+  }
+
+  .palco:has(.foto) .palco-meia {
+    @apply h-auto w-full;
+    aspect-ratio: 4 / 5;
+  }
+
+  .ficha {
+    @apply px-5 pt-7 sm:px-8;
+  }
+
+  .ficha-preco {
+    @apply font-display mt-2 text-2xl font-bold tabular-nums;
+  }
+
+  .ficha-preco span {
+    @apply text-suave font-sans text-base font-normal;
+  }
+
+  .ficha-descricao {
+    @apply mt-4 max-w-prose text-pretty;
+  }
+
+  .ficha-cores {
+    @apply mt-7;
+  }
+
+  .ficha-cores .rotulo span {
+    @apply font-normal;
+  }
+
+  .cores {
+    @apply mt-2 -ml-1.5 flex flex-wrap gap-1.5;
+  }
+
+  .cor {
+    @apply flex size-12 items-center justify-center rounded-full border-3 border-transparent;
+  }
+
+  .cor .amostra {
+    @apply size-8;
+  }
+
+  .cor[aria-current] {
+    @apply border-pista;
+  }
+
+  .comprar {
+    @apply mt-7 flex flex-col gap-6;
+  }
+
+  .tamanhos {
+    @apply mt-2 grid grid-cols-2 gap-2.5;
+  }
+
+  .tamanho {
+    @apply border-linha relative flex min-h-14 cursor-pointer flex-col items-center justify-center rounded-lg border-2 px-3 py-2 text-center;
+  }
+
+  .tamanho input {
+    @apply absolute inset-0 cursor-pointer appearance-none rounded-md;
+  }
+
+  .tamanho-numero {
+    @apply font-display text-lg font-bold;
+  }
+
+  .tamanho-nota {
+    @apply text-suave text-sm;
+  }
+
+  .tamanho:has(:checked) {
+    @apply border-pista bg-pista text-algodao;
+  }
+
+  .tamanho:has(:checked) .tamanho-nota {
+    @apply text-algodao;
+  }
+
+  .tamanho:has(:disabled) {
+    @apply bg-mescla text-suave cursor-not-allowed border-transparent;
+  }
+
+  .comprar-linha {
+    @apply flex items-end gap-3;
+  }
+
+  .comprar-pares {
+    @apply w-20 shrink-0;
+  }
+
+  .comprar .comprar-pares label {
+    @apply text-base;
+  }
+
+  .adicionado:empty {
+    @apply hidden;
+  }
+
+  .comprar-linha .botao {
+    @apply grow px-4;
+  }
+
+  .ficha-esgotada {
+    @apply mt-7 text-lg font-semibold;
+  }
+
+  .ficha-entrega {
+    @apply max-w-prose text-pretty;
+  }
+
+  .ficha-composicao {
+    @apply text-suave mt-4 text-sm;
+  }
+
+  @media (min-width: 48rem) {
+    .abertura {
+      display: grid;
+      --arte: min(52vw, 46rem);
+      grid-template-columns: minmax(2rem, 1fr) minmax(0, 30rem) minmax(0, 38rem) minmax(2rem, 1fr);
+    }
+
+    .abertura-texto {
+      @apply px-0 pb-12;
+      padding-top: calc(var(--arte) * 0.33);
+      grid-column: 2;
+    }
+
+    .abertura-arte {
+      @apply absolute top-0 left-[49%] mt-0;
+      height: var(--arte);
+    }
+
+    .escolha {
+      grid-template-columns: minmax(2rem, 1fr) minmax(0, 38rem) minmax(0, 30rem) minmax(2rem, 1fr);
+    }
+
+    .palco {
+      @apply flex min-h-160 items-center;
+      grid-column: 1 / 3;
+    }
+
+    .palco-meia {
+      @apply h-[36rem] max-w-full;
+    }
+
+    .palco:has(.foto) .palco-meia {
+      @apply absolute inset-0;
+      aspect-ratio: auto;
+    }
+
+    .ficha {
+      @apply px-0 pt-14 pl-12 lg:pl-16;
+      grid-column: 3;
+    }
+  }
+}

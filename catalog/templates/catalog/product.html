@@ -1,0 +1,15 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block title %}{{ page.product.name }} | Meias Run{% endblock %}
+{% block description %}{{ page.product.name }} por R$ {{ page.product.price|floatformat:"2g" }}. {{ page.product.description|truncatechars:120 }}{% endblock %}
+{% block meta %}
+  <link rel="canonical" href="{{ site_url }}{{ request.path }}">
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+  <meta property="og:title" content="{{ page.product.name }}">
+  <meta property="og:description" content="R$ {{ page.product.price|floatformat:"2g" }}. Entrega combinada em {{ store_city }}.">
+  <meta property="og:image" content="{{ site_url }}{% if page.colorway.photo %}{{ page.colorway.photo.url }}{% else %}{% static 'brand/og.png' %}{% endif %}">
+{% endblock %}
+{% block content %}
+  {% include "catalog/_choice.html" %}
+{% endblock %}

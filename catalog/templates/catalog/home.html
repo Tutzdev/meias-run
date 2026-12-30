@@ -1,0 +1,37 @@
+{% extends "store/base.html" %}
+{% block title %}Meias Run: meias em {{ store_city }}{% endblock %}
+{% block content %}
+  <section class="abertura">
+    <div class="abertura-texto">
+      <h1 class="abertura-titulo">
+        <span class="elastico elastico-1">Escolha</span>
+        <span class="elastico elastico-2">as meias,</span>
+        <span class="elastico elastico-3">combine</span>
+        <span class="elastico elastico-4">a entrega.</span>
+      </h1>
+      <p class="abertura-apoio">Compre pelo site e acerte no WhatsApp onde receber em {{ store_city }}.</p>
+      <a class="botao botao-claro" href="{% url "catalog:list" %}">Ver as meias</a>
+    </div>
+    {% include "catalog/_hero_art.html" %}
+  </section>
+
+  {% if cards %}
+    <section class="pagina vitrine" aria-label="Meias à venda">
+      {% include "catalog/_grid.html" %}
+    </section>
+  {% endif %}
+
+  <section class="pagina combinado" aria-labelledby="combinado">
+    <h2 id="combinado">Sem frete, direto com o vendedor</h2>
+    <p class="combinado-texto">
+      Você escolhe as meias, o pedido vai para o WhatsApp do vendedor e vocês combinam o lugar.
+    </p>
+    {% if meeting_points %}
+      <ul class="combinado-lugares">
+        {% for point in meeting_points %}
+          <li><strong>{{ point.name }}</strong>{% if point.details %} <span>{{ point.details }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+{% endblock %}

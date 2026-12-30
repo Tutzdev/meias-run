@@ -2,21 +2,38 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>{% block title %}Meias Run{% endblock %}</title>
     <meta name="description" content="{% block description %}Meias com entrega combinada em {{ store_city }}.{% endblock %}">
+    <meta name="theme-color" content="#1f3fd6">
     {% if not store.accepting_orders %}<meta name="robots" content="noindex">{% endif %}
-    {% block meta %}{% endblock %}
+    {% block meta %}
+      <link rel="canonical" href="{{ site_url }}{{ request.path }}">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+      <meta property="og:title" content="Meias Run">
+      <meta property="og:description" content="Meias com entrega combinada em {{ store_city }}.">
+      <meta property="og:image" content="{{ site_url }}{% static 'brand/og.png' %}">
+    {% endblock %}
+    <meta property="og:site_name" content="Meias Run">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "historyCacheSize": 0, "refreshOnHistoryMiss": true}'>
     <link rel="icon" href="{% static 'brand/favicon.svg' %}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{% static 'brand/apple-touch-icon.png' %}">
     <link rel="preload" href="{% static 'fonts/anybody.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{% static 'fonts/instrument-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
     <script src="{% static 'js/htmx.min.js' %}" defer></script>
     <script src="{% static 'js/app.js' %}" type="module"></script>
+    {% block scripts %}{% endblock %}
   </head>
   <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
     {% block body %}
+      <a class="pular" href="#conteudo">Ir para o conteúdo</a>
       {% include "store/_header.html" %}
-      <main id="conteudo">{% block content %}{% endblock %}</main>
+      {% include "store/_messages.html" %}
+      <main id="conteudo" tabindex="-1">{% block content %}{% endblock %}</main>
       {% include "store/_footer.html" %}
     {% endblock %}
   </body>

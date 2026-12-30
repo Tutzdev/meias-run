@@ -1,0 +1,9 @@
+{% extends "store/base.html" %}
+{% block title %}Página não encontrada | Meias Run{% endblock %}
+{% block content %}
+  <section class="pagina vazio vazio-pagina">
+    <h1 class="titulo">Esta página não existe</h1>
+    <p>O endereço pode ter mudado ou a meia saiu do site.</p>
+    <a class="botao botao-principal" href="{% url "catalog:list" %}">Ver as meias</a>
+  </section>
+{% endblock %}
