@@ -1,5 +1,11 @@
-{% load whatsapp %}
+{% load static whatsapp %}
 <footer class="rodape">
+  <div class="pagina rodape-convite">
+    <h2>Ficou com dúvida?</h2>
+    <p>Fale direto com quem vende e entrega as meias.</p>
+    <a class="botao botao-claro" href="{% whatsapp_contact_link %}" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+
   <div class="pagina rodape-linha">
     <div class="rodape-loja">
       <p class="rodape-cidade">Meias entregues em mãos em {{ store_city }}. Venda independente, sem loja física.</p>
@@ -13,11 +19,14 @@
       {% endif %}
     </div>
     <nav class="rodape-menu" aria-label="Rodapé">
-      <a href="{% whatsapp_contact_link %}" rel="noopener">Falar no WhatsApp</a>
-      <a href="{% url "store:how_it_works" %}">Como funciona</a>
+      <a href="{% url "catalog:list" %}">Todas as meias</a>
+      <a href="{% url "store:how_it_works" %}">Como comprar</a>
+      <a href="{% url "cart:detail" %}">Carrinho</a>
       <a href="{% url "store:terms" %}">Termos de uso</a>
       <a href="{% url "store:privacy" %}">Privacidade</a>
-      <a class="rodape-painel" href="{% url "panel:login" %}">Entrar no painel</a>
+      <a href="{% url "panel:login" %}">Entrar no painel</a>
     </nav>
   </div>
+
+  <div class="rodape-marca" aria-hidden="true"><img src="{% static 'brand/logo-branco.svg' %}" alt="" width="585" height="102" loading="lazy"></div>
 </footer>

@@ -1,5 +1,8 @@
-<ul class="varal">
+<ul class="varal{% if is_showcase %} varal-destaque{% endif %}">
   {% for card in cards %}
-    <li>{% include "catalog/_card.html" with eager=forloop.first %}</li>
+    <li>{% if is_showcase and forloop.first %}{% include "catalog/_card.html" with eager=True size="large" %}{% else %}{% include "catalog/_card.html" with eager=forloop.first %}{% endif %}</li>
   {% endfor %}
+  {% if is_showcase %}
+    <li><a class="varal-tudo" href="{% url "catalog:list" %}"><span>Ver todas as meias</span></a></li>
+  {% endif %}
 </ul>

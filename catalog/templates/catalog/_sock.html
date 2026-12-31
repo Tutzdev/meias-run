@@ -1,7 +1,9 @@
+{% with folder=size|default:"small" %}
 {% if colorway.height == "low" %}
-  {% include "catalog/sock/drawing.html" with top=148 %}
+  {% include "catalog/_pair.html" with height="low" top="60" %}
 {% elif colorway.height == "high" %}
-  {% include "catalog/sock/drawing.html" with top=14 %}
+  {% include "catalog/_pair.html" with height="high" top="-6" %}
 {% else %}
-  {% include "catalog/sock/drawing.html" with top=82 %}
+  {% include "catalog/_pair.html" with height="mid" top="30" %}
 {% endif %}
+{% endwith %}

@@ -1,0 +1,18 @@
+{% load l10n static %}
+{% with folder="knit/"|add:folder|add:"/"|add:height %}
+<svg class="meia" viewBox="30 {{ top }} 244 305" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="forma-{{ colorway.id|unlocalize }}{{ uid }}" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="320"><image href="{% static folder|add:"/body.webp" %}" width="240" height="320"/></mask>
+    {% if colorway.pattern == "stripes" or colorway.pattern == "blocks" or colorway.pattern == "argyle" or colorway.pattern == "dots" %}
+      <mask id="estampa-{{ colorway.id|unlocalize }}{{ uid }}" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="320"><image href="{% static folder|add:"/"|add:colorway.pattern|add:".webp" %}" width="240" height="320"/></mask>
+    {% endif %}
+    <g id="pe-{{ colorway.id|unlocalize }}{{ uid }}">
+      <rect width="240" height="320" fill="{{ colorway.base_color }}" mask="url(#forma-{{ colorway.id|unlocalize }}{{ uid }})"/>
+      {% if colorway.pattern == "stripes" or colorway.pattern == "blocks" or colorway.pattern == "argyle" or colorway.pattern == "dots" %}<rect width="240" height="320" fill="{{ colorway.accent_color }}" mask="url(#estampa-{{ colorway.id|unlocalize }}{{ uid }})"/>{% endif %}
+      <image href="{% static folder|add:"/shade.webp" %}" width="240" height="320"/>
+    </g>
+  </defs>
+  <use class="meia-par" href="#pe-{{ colorway.id|unlocalize }}{{ uid }}" x="34" y="-10"/>
+  <use class="meia-frente" href="#pe-{{ colorway.id|unlocalize }}{{ uid }}"/>
+</svg>
+{% endwith %}

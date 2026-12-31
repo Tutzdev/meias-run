@@ -1,11 +1,12 @@
-{% load l10n %}
+{% load l10n tones %}
 <a class="peca{% if card.is_sold_out %} peca-esgotada{% endif %}" href="{{ card.product.get_absolute_url }}?cor={{ card.colorway.id|unlocalize }}">
-  <span class="peca-palco">
+  <span class="peca-palco {{ card.product.id|tone }}">
     {% include "catalog/_picture.html" with colorway=card.colorway %}
+    {% if card.is_sold_out %}<span class="peca-selo">Esgotada</span>{% endif %}
   </span>
   <span class="peca-dados">
     <span class="peca-nome">{{ card.product.name }}</span>
-    <span class="peca-preco">{% if card.is_sold_out %}Esgotada{% else %}R$&nbsp;{{ card.product.price|floatformat:"2g" }}{% endif %}</span>
+    <span class="peca-preco">R$&nbsp;{{ card.product.price|floatformat:"2g" }}</span>
   </span>
   <span class="peca-cores">
     <span class="sr-only">Cores: {% for colorway in card.colorways %}{{ colorway.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>

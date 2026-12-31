@@ -1,4 +1,4 @@
-{% load static %}
+{% load static whatsapp %}
 {% if not store.accepting_orders %}
   <p class="faixa-aviso">Loja em montagem. Os produtos e preços são exemplos.</p>
 {% endif %}
@@ -8,13 +8,14 @@
 <header class="topo">
   <div class="pagina topo-linha">
     <a class="topo-marca" href="{% url "catalog:home" %}">
-      <img src="{% static 'brand/logo-branco.svg' %}" alt="Meias Run, página inicial" width="221" height="32">
+      <img src="{% if request.resolver_match.view_name == "catalog:home" %}{% static 'brand/logo-branco.svg' %}{% else %}{% static 'brand/logo.svg' %}{% endif %}" alt="Meias Run, página inicial" width="195" height="34">
     </a>
     <nav class="topo-menu" aria-label="Principal">
       <a href="{% url "catalog:list" %}"{% if request.resolver_match.view_name == "catalog:list" %} aria-current="page"{% endif %}>Meias</a>
-      <a class="max-sm:hidden" href="{% url "store:how_it_works" %}"{% if request.resolver_match.view_name == "store:how_it_works" %} aria-current="page"{% endif %}>Como funciona</a>
+      <a class="max-sm:hidden" href="{% url "store:how_it_works" %}"{% if request.resolver_match.view_name == "store:how_it_works" %} aria-current="page"{% endif %}>Como comprar</a>
+      <a class="max-md:hidden" href="{% whatsapp_contact_link %}" rel="noopener">WhatsApp</a>
       <a class="topo-carrinho" href="{% url "cart:detail" %}">
-        <svg class="topo-sacola" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M4.5 8h15l1 12.5h-17ZM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
+        <svg class="topo-sacola" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M4.500 8h15l1 12.500h-17ZM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>
         <span class="topo-carrinho-nome">Carrinho</span>
         <span class="topo-contagem" id="carrinho-topo"{% if not cart.count %} hidden{% endif %}>{% include "cart/_count.html" %}</span>
       </a>

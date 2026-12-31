@@ -7,7 +7,7 @@
   <div class="painel">
     <header class="painel-topo">
       <div class="painel-topo-linha">
-        <a class="painel-marca" href="{% url 'panel:orders' %}"><img src="{% static 'brand/logo-branco.svg' %}" alt="Meias Run, painel" width="166" height="24"></a>
+        <a class="painel-marca" href="{% url 'panel:orders' %}"><img src="{% static 'brand/logo-branco.svg' %}" alt="Meias Run, painel" width="149" height="26"></a>
         {% if user.is_staff %}
           {% with page=request.resolver_match.url_name|default:"" %}
             <nav class="painel-abas" aria-label="Painel">

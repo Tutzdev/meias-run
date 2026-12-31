@@ -7,7 +7,7 @@ from django.views.decorators.vary import vary_on_headers
 from catalog.filter_links import category_links, size_links
 from catalog.models import Product
 from catalog.services.product_page import build_product_page
-from catalog.services.showcase import filter_categories, filter_sizes, parse_filters, product_cards
+from catalog.services.showcase import NO_FILTERS, filter_categories, filter_sizes, parse_filters, product_cards
 from store.models import MeetingPoint
 
 HOME_PRODUCT_LIMIT = 8
@@ -17,6 +17,7 @@ HOME_PRODUCT_LIMIT = 8
 def home(request: HttpRequest) -> HttpResponse:
     context = {
         "cards": product_cards(limit=HOME_PRODUCT_LIMIT),
+        "sizes": size_links(filter_sizes(), NO_FILTERS)[1:],
         "meeting_points": MeetingPoint.objects.filter(is_active=True),
     }
     return render(request, "catalog/home.html", context)

@@ -1,9 +1,8 @@
-{% load l10n %}
+{% load l10n tones %}
 <article id="escolha" class="escolha">
-  <div class="palco">
+  <div class="palco {{ page.product.id|tone }}">
     <div class="palco-meia">
-      {% if not page.colorway.photo %}{% include "catalog/_lanes.html" with colorway=page.colorway %}{% endif %}
-      {% include "catalog/_picture.html" with colorway=page.colorway eager=True described=True %}
+      {% include "catalog/_picture.html" with colorway=page.colorway eager=True described=True size="large" %}
     </div>
   </div>
 

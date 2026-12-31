@@ -4,12 +4,7 @@
   }
 
   .como-titulo {
-    @apply max-w-4xl text-5xl wrap-anywhere sm:text-7xl lg:text-8xl;
-    font-stretch: 100%;
-
-    @variant sm {
-      font-stretch: 125%;
-    }
+    @apply max-w-4xl text-7xl wrap-anywhere sm:text-9xl;
   }
 
   .como-passos {
@@ -17,15 +12,15 @@
   }
 
   .como-passos li {
-    @apply border-pista grid gap-2 border-t-4 py-6 sm:grid-cols-2 sm:gap-8 sm:py-8;
+    @apply border-tinta grid gap-2 border-t-2 py-6 sm:grid-cols-2 sm:gap-8 sm:py-8;
   }
 
   .como-passos li:last-child {
-    @apply border-listra border-b-4;
+    @apply border-tinta border-b-2;
   }
 
   .como-passos h2 {
-    @apply text-2xl sm:text-3xl;
+    @apply text-4xl sm:text-5xl;
   }
 
   .como-passos p {
@@ -37,7 +32,7 @@
   }
 
   .como-detalhes h2 {
-    @apply mb-3 text-2xl;
+    @apply mb-3 text-4xl;
   }
 
   .como-detalhes p {
@@ -61,7 +56,7 @@
   }
 
   .legal-topo h1 {
-    @apply mb-4 text-4xl wrap-anywhere sm:text-6xl;
+    @apply mb-4 text-6xl wrap-anywhere sm:text-8xl;
   }
 
   .legal-resumo {
@@ -85,7 +80,7 @@
   }
 
   .legal-texto h2 {
-    @apply text-2xl;
+    @apply text-4xl;
   }
 
   .legal-texto ul {

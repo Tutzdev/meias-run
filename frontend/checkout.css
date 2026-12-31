@@ -16,7 +16,7 @@
   }
 
   .compra-item-foto {
-    @apply bg-mescla row-span-2 block h-28 overflow-clip;
+    @apply bg-mescla row-span-2 block h-28 overflow-clip rounded-xl;
   }
 
   .compra-item-foto .desenho {
@@ -28,7 +28,7 @@
   }
 
   .compra-item-nome {
-    @apply font-display text-lg font-bold wrap-anywhere hover:underline;
+    @apply font-display text-2xl leading-none font-extrabold wrap-anywhere italic hover:underline;
   }
 
   .compra-item-subtotal {
@@ -40,11 +40,11 @@
   }
 
   .passo {
-    @apply border-contorno flex items-center rounded-full border-2;
+    @apply border-contorno flex items-center rounded-xl border-2;
   }
 
   .passo button {
-    @apply disabled:text-linha hover:bg-mescla grid size-11 cursor-pointer place-items-center rounded-full disabled:cursor-not-allowed disabled:bg-transparent;
+    @apply disabled:text-linha hover:bg-mescla grid size-11 cursor-pointer place-items-center rounded-xl disabled:cursor-not-allowed disabled:bg-transparent;
   }
 
   .passo svg {
@@ -60,15 +60,7 @@
   }
 
   .compra-resumo {
-    @apply bg-mescla relative flex flex-col gap-4 px-5 pt-14 pb-6 lg:sticky lg:top-22;
-  }
-
-  .compra-resumo::before {
-    @apply bg-pista absolute inset-x-0 top-0 h-2;
-    box-shadow:
-      0 0.875rem 0 var(--color-listra),
-      0 1.75rem 0 var(--color-pista);
-    content: "";
+    @apply bg-mescla relative flex flex-col gap-4 rounded-2xl p-6 lg:sticky lg:top-22;
   }
 
   .compra-resumo-topo {
@@ -76,7 +68,7 @@
   }
 
   .compra-resumo-topo h2 {
-    @apply text-xl;
+    @apply text-3xl;
   }
 
   .compra-resumo-topo a,
@@ -110,7 +102,7 @@
   }
 
   .compra-resumo-total strong {
-    @apply font-display text-2xl font-extrabold tabular-nums;
+    @apply font-display text-4xl leading-none font-extrabold tabular-nums italic;
   }
 
   .compra-resumo-aviso {
@@ -126,7 +118,7 @@
   }
 
   .etapa h2 {
-    @apply text-xl;
+    @apply text-3xl;
   }
 
   .opcoes {
@@ -134,7 +126,7 @@
   }
 
   .opcao {
-    @apply border-contorno flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-3 has-checked:border-pista;
+    @apply border-contorno flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3 has-checked:border-pista;
   }
 
   .opcao input,
@@ -172,13 +164,11 @@
   }
 
   .situacao-corpo {
-    @apply flex flex-col items-start gap-5 pt-10 pb-20 sm:pt-16 sm:pb-24;
+    @apply flex flex-col items-start gap-5 py-10 sm:py-16;
   }
 
   .situacao h1 {
-    @apply text-4xl sm:text-6xl;
-    font-weight: 900;
-    font-stretch: 125%;
+    @apply text-7xl sm:text-9xl;
   }
 
   .situacao p {
@@ -197,27 +187,9 @@
     @apply hover:bg-pista-escura border-2 border-current;
   }
 
-  .situacao::after {
-    @apply bg-algodao absolute inset-x-0 bottom-9 h-2;
-    box-shadow:
-      0 0.875rem 0 var(--color-listra),
-      0 1.75rem 0 var(--color-algodao);
-    content: "";
-  }
-
   .situacao-cancelled,
   .situacao-expired {
     @apply bg-mescla text-tinta;
-  }
-
-  .situacao-cancelled::after,
-  .situacao-expired::after {
-    @apply hidden;
-  }
-
-  .situacao-cancelled .situacao-corpo,
-  .situacao-expired .situacao-corpo {
-    @apply pb-10 sm:pb-16;
   }
 
   .pedido-corpo {

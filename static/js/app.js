@@ -1,4 +1,4 @@
-import { carrySockAcrossPages, stretch } from "./motion.js";
+import { carrySockAcrossPages } from "./motion.js";
 
 const COUNT_KEY = "meias-run:contagem";
 const NOTICE_DURATION_MS = 6000;
@@ -18,7 +18,9 @@ function refreshCartCount() {
   badge.hidden = count === 0;
 
   if (previous !== null && count > Number(previous)) {
-    stretch(badge);
+    badge.classList.remove("pulsando");
+    void badge.offsetWidth;
+    badge.classList.add("pulsando");
   }
 }
 

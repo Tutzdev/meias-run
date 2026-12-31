@@ -8,35 +8,40 @@
 @source "../*/forms.py";
 
 @font-face {
-  font-family: "Anybody";
-  src: url("../fonts/anybody.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 50% 150%;
+  font-family: "Sofia Sans Extra Condensed";
+  src: url("../fonts/sofia-sans-extra-condensed-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 1 1000;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("../fonts/instrument-sans.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Sofia Sans";
+  src: url("../fonts/sofia-sans.woff2") format("woff2");
+  font-weight: 1 1000;
   font-display: swap;
 }
 
 @theme {
-  --color-pista: #1f3fd6;
-  --color-pista-escura: #1630a8;
-  --color-tinta: #121c4a;
-  --color-suave: #525c86;
+  --color-pista: #0c2a6e;
+  --color-pista-escura: #081d4f;
+  --color-tinta: #0a1534;
+  --color-suave: #4f5d80;
   --color-algodao: #ffffff;
-  --color-mescla: #e8ebf3;
-  --color-linha: #c9d0e3;
-  --color-contorno: #7a85ad;
-  --color-listra: #ffc83d;
+  --color-mescla: #eef3fb;
+  --color-linha: #d0dbee;
+  --color-contorno: #7082a8;
+  --color-azul: #1d5cff;
+  --color-listra: #7ab8ff;
+  --color-ceu: #d3e4ff;
+  --color-lagoa: #b3d1ff;
+  --color-nevoa: #e5effd;
+  --color-gelo: #c4e6f6;
   --color-certo: #0b7a4b;
-  --color-erro: #c0243c;
+  --color-erro: #b3142e;
 
-  --font-display: "Anybody", "Arial Narrow", sans-serif;
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Sofia Sans", system-ui, sans-serif;
 
   --ease-elastico: cubic-bezier(0.22, 1.35, 0.36, 1);
   --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
@@ -49,17 +54,19 @@
   }
 
   body {
-    @apply bg-algodao text-tinta font-sans antialiased;
+    @apply bg-algodao text-tinta font-sans text-[1.0625rem] antialiased;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display text-balance;
-    font-stretch: 110%;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    @apply font-display text-balance uppercase italic;
+    font-weight: 900;
+    line-height: 0.92;
+  }
+
+  h3 {
+    text-transform: none;
   }
 
   a,
@@ -94,11 +101,11 @@
 
 @layer components {
   .pagina {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
 
   .botao {
-    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-base font-semibold;
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-lg font-bold;
     transition:
       background-color 160ms,
       transform 160ms var(--ease-saida);
@@ -122,6 +129,10 @@
 
   .botao-claro {
     @apply bg-listra text-tinta;
+  }
+
+  .botao-branco {
+    @apply bg-algodao text-tinta hover:bg-ceu;
   }
 
   .botao-linha {

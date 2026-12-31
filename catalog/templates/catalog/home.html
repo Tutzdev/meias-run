@@ -1,37 +1,116 @@
 {% extends "store/base.html" %}
+{% load static %}
 {% block title %}Meias Run: meias em {{ store_city }}{% endblock %}
 {% block content %}
   <section class="abertura">
-    <div class="abertura-texto">
-      <h1 class="abertura-titulo">
-        <span class="elastico elastico-1">Escolha</span>
-        <span class="elastico elastico-2">as meias,</span>
-        <span class="elastico elastico-3">combine</span>
-        <span class="elastico elastico-4">a entrega.</span>
-      </h1>
-      <p class="abertura-apoio">Compre pelo site e acerte no WhatsApp onde receber em {{ store_city }}.</p>
-      <a class="botao botao-claro" href="{% url "catalog:list" %}">Ver as meias</a>
+    <div class="pagina abertura-corpo">
+      <h1 class="abertura-titulo"><span>Corre <span>que tem</span></span> <span>meia nova</span></h1>
+      <div class="abertura-texto">
+        <p>Escolha seu par no site, combine no WhatsApp e receba em mãos em {{ store_city }}.</p>
+        <div class="abertura-acoes">
+          <a class="botao botao-branco" href="{% url "catalog:list" %}">Ver as meias</a>
+          <a class="abertura-link" href="#comprar">Como comprar</a>
+        </div>
+      </div>
     </div>
-    {% include "catalog/_hero_art.html" %}
+    <div class="corrida" aria-hidden="true">
+      <div class="corredor corredor-1">
+        <img class="passo-tras" src="{% static 'knit/corrida-listras.webp' %}" alt="" width="720" height="1152">
+        <img class="passo-frente" src="{% static 'knit/corrida-listras.webp' %}" alt="" width="720" height="1152" fetchpriority="high">
+      </div>
+      <div class="corredor corredor-2">
+        <img class="passo-tras" src="{% static 'knit/corrida-bolinhas.webp' %}" alt="" width="720" height="872">
+        <img class="passo-frente" src="{% static 'knit/corrida-bolinhas.webp' %}" alt="" width="720" height="872">
+      </div>
+    </div>
   </section>
 
+  <ul class="fatos">
+    <li>Entrega em mãos</li>
+    <li>Sem frete</li>
+    <li>Sem criar conta</li>
+    <li>Direto com quem vende</li>
+  </ul>
+
   {% if cards %}
-    <section class="pagina vitrine" aria-label="Meias à venda">
-      {% include "catalog/_grid.html" %}
+    <section class="pagina vitrine" aria-labelledby="vitrine">
+      <h2 id="vitrine">Escolha seu par</h2>
+      {% include "catalog/_grid.html" with is_showcase=True %}
     </section>
   {% endif %}
 
-  <section class="pagina combinado" aria-labelledby="combinado">
-    <h2 id="combinado">Sem frete, direto com o vendedor</h2>
-    <p class="combinado-texto">
-      Você escolhe as meias, o pedido vai para o WhatsApp do vendedor e vocês combinam o lugar.
-    </p>
-    {% if meeting_points %}
-      <ul class="combinado-lugares">
-        {% for point in meeting_points %}
-          <li><strong>{{ point.name }}</strong>{% if point.details %} <span>{{ point.details }}</span>{% endif %}</li>
-        {% endfor %}
-      </ul>
-    {% endif %}
+  {% if sizes %}
+    <section class="numeros" aria-labelledby="numeros">
+      <div class="pagina">
+        <h2 id="numeros">Qual é o seu número?</h2>
+        <ul class="numeros-lista">
+          {% for size in sizes %}
+            <li>
+              <a class="numero numero-{{ size.key }}" href="{{ size.url }}">
+                <img src="{% static 'knit/numero.webp' %}" alt="" width="720" height="1152" loading="lazy">
+                <span class="numero-nome">{{ size.label }}</span>
+                <span class="numero-acao">Ver meias</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="compre" id="comprar" aria-labelledby="compre-titulo">
+    <div class="pagina compre-grade">
+      <div>
+        <h2 id="compre-titulo">Do site até a sua mão</h2>
+        <ol class="compre-passos">
+          <li><h3>Monte o pedido</h3><p>Escolha cor, tamanho e quantos pares quer. Só pedimos seu nome e WhatsApp.</p></li>
+          <li><h3>Mande a mensagem</h3><p>O WhatsApp abre com o pedido já escrito. É só tocar em enviar.</p></li>
+          <li><h3>Combine e receba</h3><p>Vocês acertam o lugar, o dia e o pagamento. Não enviamos pelos Correios.</p></li>
+        </ol>
+        {% if meeting_points %}
+          <h3 class="compre-lugares-titulo">Onde a gente costuma entregar</h3>
+          <ul class="compre-lugares">
+            {% for point in meeting_points %}
+              <li><strong>{{ point.name }}</strong>{% if point.details %} <span>{{ point.details }}</span>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      {% if cards %}
+        {% with card=cards.0 %}
+          <figure class="conversa">
+            <div class="conversa-topo"><img src="{% static 'brand/favicon.svg' %}" alt="" width="40" height="40" loading="lazy"> Meias Run</div>
+            <div class="conversa-corpo">
+              <p class="balao balao-cliente">Oi! Fiz um pedido no site da Meias Run.<br><br><strong>1x {{ card.product.name }}</strong><br>{{ card.colorway.name }}<br>Total: R$&nbsp;{{ card.product.price|floatformat:"2g" }}<br><br>Recebimento: entrega em local combinado</p>
+              <p class="balao">Oi! Já separei. Onde fica melhor para você?</p>
+            </div>
+            <figcaption>Exemplo de conversa</figcaption>
+          </figure>
+        {% endwith %}
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="pagina perguntas" aria-labelledby="perguntas">
+    <h2 id="perguntas">Antes de comprar</h2>
+    <div class="perguntas-lista">
+      <details name="perguntas">
+        <summary>Vocês enviam pelos Correios?</summary>
+        <p>Não. Você busca com o vendedor ou ele leva até um lugar combinado, em {{ store_city }} ou onde ele estiver no dia.</p>
+      </details>
+      <details name="perguntas">
+        <summary>Como eu pago?</summary>
+        <p>Você pode combinar o pagamento no WhatsApp. Quando o pagamento pelo site está ligado, Pix e cartão aparecem ao finalizar o pedido.</p>
+      </details>
+      <details name="perguntas">
+        <summary>E se eu me arrepender?</summary>
+        <p>Você tem 7 dias depois de receber para desistir, sem explicar o motivo, e recebe todo o valor de volta. Os detalhes estão nos <a href="{% url "store:terms" %}#desistencia">termos de uso</a>.</p>
+      </details>
+      <details name="perguntas">
+        <summary>A meia veio com defeito. E agora?</summary>
+        <p>Avise no WhatsApp, de preferência com uma foto. Você tem 90 dias para reclamar. <a href="{% url "store:terms" %}#defeito">Veja como funciona</a>.</p>
+      </details>
+    </div>
   </section>
 {% endblock %}

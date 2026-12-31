@@ -3,12 +3,11 @@
     @apply min-h-dvh pb-28 md:pb-16;
 
     h1 {
-      @apply text-3xl wrap-anywhere sm:text-4xl;
+      @apply text-5xl wrap-anywhere sm:text-6xl;
     }
 
     h2 {
-      @apply text-lg;
-      font-stretch: 100%;
+      @apply text-3xl;
     }
 
     input[type="checkbox"] {
@@ -371,7 +370,6 @@
 
     h2 {
       @apply mt-2 text-base;
-      font-stretch: 100%;
     }
   }
 
