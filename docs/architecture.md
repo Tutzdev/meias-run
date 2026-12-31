@@ -3,20 +3,34 @@
 A modular Django monolith. One process, one database, no queue: the store sells in one city and runs on a 1 vCPU VPS shared with other systems.
 
 ```
-config/     settings, env helpers, urls
-store/      shop settings, meeting points, base template, legal pages
-catalog/    categories, products, colorways, variants (stock lives here)
-cart/       session cart, no database table
-orders/     checkout, order lifecycle, stock reservation, WhatsApp hand-off
-payments/   Mercado Pago gateway, webhook, payment records
-panel/      the owner's screens: orders, products, stock, shop settings
+backend/
+  config/         settings, environment helpers, root urls, wsgi
+  apps/           one package per area of the shop, each with its own urls, views, models and services
+    store/        shop settings, meeting points, legal pages
+    catalog/      categories, products, colorways, variants (stock lives here)
+    cart/         session cart, no database table
+    orders/       checkout, order lifecycle, stock reservation, WhatsApp hand-off
+    payments/     Mercado Pago gateway, webhook, payment records
+    panel/        the owner's screens: orders, products, stock, shop settings
+  tests/          the same folders as apps/, plus security/ and support/
+  requirements/   base.txt runs the site, dev.txt adds the tools
+frontend/
+  templates/      HTML, one folder per app
+  styles/         Tailwind source
+  static/         scripts, fonts, brand and knitted sock layers
+  tools/knit/     the script that draws the socks
+deploy/           release scripts, systemd units, Nginx
+docs/             architecture, operations, payments, decisions
+manage.py         runs every Django command from the root
 ```
 
-Views only translate HTTP. Business rules live in `<app>/services/`. Dependencies point one way:
+Every app is self-contained: `urls.py` declares its routes and `backend/config/urls.py` includes them under a prefix, which is what a Blueprint does in Flask.
+
+Views only translate HTTP. Business rules live in `backend/apps/<app>/services/`. Dependencies point one way:
 
 `panel -> payments -> orders -> cart -> catalog -> store`
 
-The informative pages in `store/views.py` sit at the edge and may read from any module; `store/models.py` depends on nothing.
+The informative pages in `apps/store/views.py` sit at the edge and may read from any module; `apps/store/models.py` depends on nothing.
 
 `orders` never imports `payments`: the checkout redirects to `payments:start`, and `payments` calls the order lifecycle.
 
@@ -31,7 +45,7 @@ The informative pages in `store/views.py` sit at the edge and may read from any 
 ## Contracts between modules
 
 ```python
-# cart/services/cart.py
+# backend/apps/cart/services/cart.py
 @dataclass(frozen=True)
 class CartLine:
     variant: Variant  # select_related colorway__product
@@ -53,7 +67,7 @@ class Cart:
     def count(self) -> int: ...
 
 
-# orders/services/placement.py
+# backend/apps/orders/services/placement.py
 @dataclass(frozen=True)
 class CheckoutData:
     checkout_key: UUID
@@ -78,7 +92,7 @@ class TooManyOpenOrders(Exception): ...
 def place_order(data: CheckoutData, lines: Sequence[CartLine], now: datetime) -> Order: ...
 
 
-# orders/services/lifecycle.py
+# backend/apps/orders/services/lifecycle.py
 class InvalidTransition(Exception): ...
 
 
@@ -89,13 +103,13 @@ def flag_attention(order_id: UUID, reason: str) -> None: ...
 def expire_overdue(now: datetime) -> int: ...  # returns stock once
 
 
-# orders/services/whatsapp.py
+# backend/apps/orders/services/whatsapp.py
 def owner_link(order: Order) -> str: ...  # customer -> owner, whole order in the text
 def customer_link(order: Order) -> str: ...  # owner -> customer, used in the panel
 def contact_link() -> str: ...  # plain "hello" to the owner
 
 
-# payments/services/checkout.py
+# backend/apps/payments/services/checkout.py
 def online_payment_enabled() -> bool: ...
 def start_checkout(order: Order) -> str: ...  # provider URL, reused for the same order
 ```

@@ -1,11 +1,11 @@
 FROM node:20-slim AS css
 
 WORKDIR /build
-COPY package.json package-lock.json ./
-RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY frontend/package.json frontend/package-lock.json frontend/
+RUN npm --prefix frontend ci --ignore-scripts --no-audit --no-fund
 
 COPY . .
-RUN npm run css
+RUN npm --prefix frontend run css
 
 
 FROM python:3.12-slim
@@ -20,11 +20,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 RUN useradd --system --no-create-home meiasrun
 
-COPY requirements.txt .
-RUN pip install --only-binary :all: -r requirements.txt
+COPY backend/requirements backend/requirements
+RUN pip install --only-binary :all: -r backend/requirements/base.txt
 
 COPY . .
-COPY --from=css /build/static/css/app.css static/css/app.css
+COPY --from=css /build/frontend/static/css/app.css frontend/static/css/app.css
 RUN DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput --verbosity 0 \
     && install -d -o meiasrun -g meiasrun media
 

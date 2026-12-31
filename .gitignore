@@ -7,7 +7,7 @@ __pycache__/
 .mypy_cache/
 staticfiles/
 media/
-static/css/app.css
+frontend/static/css/app.css
 .env
 .idea/
 .vscode/

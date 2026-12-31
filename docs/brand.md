@@ -2,45 +2,50 @@
 
 ## Idea
 
-A tube sock has stripes. A running track has lanes. The symbol is both: two cuff stripes on top, and a sock whose body is three lanes going round the bend at the heel. The lanes share one centre and one width, like a real track.
+Two socks, one in front of the other, make the M of Meias Run. The two stripes on the cuffs are the detail to remember. Everything leans forward, like someone running.
 
-The wordmark is set in Anybody, a variable font. Letters start narrow at the "M" and end wide at the "n", like elastic being pulled. The capitals are as tall as the body of the sock, so the cuff stripes rise above the text next to the dot of the "i".
-
-## Files in `static/brand/`
+## Files in `frontend/static/brand/`
 
 | File | Use |
 | --- | --- |
-| `logo.svg` | Header and any light background |
+| `logo.svg` | White or light background |
 | `logo-branco.svg` | Blue or navy background |
-| `simbolo.svg` | The mark alone, when the name is already nearby |
-| `favicon.svg` | Browser tab. Redrawn with one lane so it survives 16px |
+| `simbolo.svg` | The M alone, when the name is already nearby |
+| `favicon.svg` | Browser tab |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Phone home screen. Full-bleed square, the system rounds the corners |
 | `og.png` | Link preview, 1200x630 |
 
 Letters are converted to paths, so no file depends on a font.
 
-## Rules
+## Colours
 
-- Keep the logo at 24px high or more. Below that use `favicon.svg`.
-- Leave free space around the logo of at least the height of the two stripes together.
-- On photos or other colours, use the symbol in one colour: navy `#121c4a` or white.
-- Yellow `#ffc83d` belongs to the stripes. It is never the colour of the sock body or of the name.
-- Do not tilt, outline or stretch the logo. The stretch is already in the letters.
+Defined once in `frontend/styles/main.css`.
 
-## Sock illustration
+| Token | Value | Use |
+| --- | --- | --- |
+| `azul` | `#1d5cff` | Home page opening |
+| `pista` | `#0c2a6e` | Buttons, footer |
+| `tinta` | `#0a1534` | Text |
+| `listra` | `#7ab8ff` | Details on navy |
+| `ceu`, `lagoa`, `nevoa`, `gelo` | light blues | Behind the products |
 
-`catalog/_sock.html` draws the product when there is no photo:
+## Type
+
+Sofia Sans Extra Condensed italic for headlines and prices, Sofia Sans for everything else. Both are served from the site, under the Open Font License.
+
+## Knitted socks
+
+`frontend/tools/knit/` draws each sock stitch by stitch and exports transparent layers: silhouette, pattern and shade. `catalog/_sock.html` stacks them in an SVG and fills them with the colours of the product, so any pair of colours works without a new image:
 
 ```django
-{% include "catalog/_sock.html" with colorway=colorway %}
+{% include "catalog/_sock.html" with colorway=colorway size="large" uid="-capa" %}
 ```
 
-The same colorway twice on one page needs a different `uid` in each include, so SVG ids stay unique:
+`size` is `small` or `large`. The same colorway twice on one page needs a different `uid`, so SVG ids stay unique.
 
-```django
-{% include "catalog/_sock.html" with colorway=colorway uid="-capa" %}
+To draw the layers again:
+
+```bash
+pip install -r frontend/tools/knit/requirements.txt
+python frontend/tools/knit/export.py
 ```
-
-Every sock has the same viewBox and the foot in the same place. Only the leg grows. Shade, ribbing and seams are transparent navy or white, so any pair of colours works.
-
-Parts that can be animated: `meia-corpo`, `meia-cano`, `meia-listras` (one path per stripe), `meia-calcanhar`, `meia-ponta`, `meia-estampa`.

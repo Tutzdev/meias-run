@@ -1,5 +1,7 @@
 import os
+from pathlib import Path
 
+pythonpath = str(Path(__file__).resolve().parents[1] / "backend")
 bind = os.environ.get("GUNICORN_BIND", "127.0.0.1:8085")
 workers = 1
 worker_class = "gthread"

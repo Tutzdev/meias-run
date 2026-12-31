@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="static/brand/og.png" width="100%" alt="Meias Run: a sock whose body is made of running-track lanes">
+  <img src="frontend/static/brand/og.png" width="100%" alt="Meias Run: a pair of blue knitted socks running next to the words Corre que tem meia">
 </p>
 
 # Meias Run
@@ -7,12 +7,12 @@
 Online store built for a real client who sells socks in person in Volta Redonda, Brazil. Customers buy without an account, the stock is held while they pay, and the whole order lands in the owner's WhatsApp, where the two agree on a place to meet. There is no shipping.
 
 [![CI](https://github.com/Tutzdev/meias-run/actions/workflows/ci.yml/badge.svg)](https://github.com/Tutzdev/meias-run/actions/workflows/ci.yml)
-![Python 3.12](https://img.shields.io/badge/Python-3.12-1f3fd6?style=flat-square&logo=python&logoColor=white)
-![Django 5.2](https://img.shields.io/badge/Django-5.2_LTS-1f3fd6?style=flat-square&logo=django&logoColor=white)
-![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-1f3fd6?style=flat-square&logo=postgresql&logoColor=white)
-![HTMX](https://img.shields.io/badge/HTMX-2-1f3fd6?style=flat-square&logo=htmx&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-1f3fd6?style=flat-square&logo=tailwindcss&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-608_tests-1f3fd6?style=flat-square&logo=pytest&logoColor=white)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-1d5cff?style=flat-square&logo=python&logoColor=white)
+![Django 5.2](https://img.shields.io/badge/Django-5.2_LTS-1d5cff?style=flat-square&logo=django&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-1d5cff?style=flat-square&logo=postgresql&logoColor=white)
+![HTMX](https://img.shields.io/badge/HTMX-2-1d5cff?style=flat-square&logo=htmx&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-1d5cff?style=flat-square&logo=tailwindcss&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-625_tests-1d5cff?style=flat-square&logo=pytest&logoColor=white)
 
 **Live:** https://meiasrun.187-127-28-99.sslip.io (sample products until the owner opens the shop)
 
@@ -93,16 +93,29 @@ stateDiagram-v2
 
 A modular monolith. One process and one database, with no queue, because that is what a shop in one city needs.
 
-| Module | Responsibility |
-| --- | --- |
-| `catalog` | Products, colours, sizes and stock |
-| `cart` | Session cart |
-| `orders` | Checkout, stock reservation, order lifecycle, WhatsApp hand-off |
-| `payments` | Mercado Pago gateway, webhook, reconciliation |
-| `panel` | The owner's screens |
-| `store` | Shop settings, meeting points, legal pages, base layout |
+```
+backend/
+  config/         settings, environment helpers, root urls, wsgi
+  apps/           one package per area of the shop, each with its own urls, views, models and services
+    store/        shop settings, meeting points, legal pages
+    catalog/      categories, products, colorways, variants (stock lives here)
+    cart/         session cart, no database table
+    orders/       checkout, order lifecycle, stock reservation, WhatsApp hand-off
+    payments/     Mercado Pago gateway, webhook, payment records
+    panel/        the owner's screens: orders, products, stock, shop settings
+  tests/          the same folders as apps/, plus security/ and support/
+  requirements/   base.txt runs the site, dev.txt adds the tools
+frontend/
+  templates/      HTML, one folder per app
+  styles/         Tailwind source
+  static/         scripts, fonts, brand and knitted sock layers
+  tools/knit/     the script that draws the socks
+deploy/           release scripts, systemd units, Nginx
+docs/             architecture, operations, payments, decisions
+manage.py         runs every Django command from the root
+```
 
-Views translate HTTP and nothing else. Rules live in `services/`, and dependencies point one way: `panel → payments → orders → cart → catalog → store`. More in [docs/architecture.md](docs/architecture.md).
+Each app owns its routes and `backend/config/urls.py` only includes them, the same idea as a Flask Blueprint. Views translate HTTP and nothing else. Rules live in `services/`, and dependencies point one way: `panel → payments → orders → cart → catalog → store`. More in [docs/architecture.md](docs/architecture.md).
 
 | Decision | Why |
 | --- | --- |
@@ -112,7 +125,7 @@ Views translate HTTP and nothing else. Rules live in `services/`, and dependenci
 
 ## Design
 
-The stripes of a tube sock are the lanes of a running track. That one idea makes the logo, the hero and the product page, where the lanes take the colour the customer picks. Headlines use a variable font that stretches like elastic. Products without a photo get a sock drawn from the colours, pattern and height the owner chose. See [docs/brand.md](docs/brand.md).
+The M of the logo is a pair of socks running. The palette is blue, and the product colours do the rest. Socks without a photo are not stock images: a Python script knits them stitch by stitch into layers, and the page colours those layers with the colours, pattern and height the owner chose. See [docs/brand.md](docs/brand.md).
 
 | Product | Checkout | Order | Owner panel |
 | --- | --- | --- | --- |
@@ -136,8 +149,8 @@ Without Docker you need Python 3.12, Node 20 and PostgreSQL:
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt
-npm ci && npm run css
+pip install -r backend/requirements/dev.txt
+npm --prefix frontend ci && npm --prefix frontend run css
 export DJANGO_DEBUG=true DATABASE_URL=postgres://postgres@localhost:5432/meiasrun
 python manage.py migrate
 python manage.py seed_demo
@@ -150,7 +163,7 @@ python manage.py runserver 8085
 pytest
 ```
 
-608 tests against a real PostgreSQL, including the races: last pair, double submit, cancel against expire, payment against expire, stock edit against sale, and repeated webhooks.
+625 tests against a real PostgreSQL, including the races: last pair, double submit, cancel against expire, payment against expire, stock edit against sale, and repeated webhooks.
 
 ## Operations
 

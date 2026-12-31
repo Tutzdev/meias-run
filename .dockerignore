@@ -4,12 +4,12 @@
 *.md
 Dockerfile
 compose.yml
-requirements-dev.txt
 deploy/*
 !deploy/gunicorn.conf.py
 docs
 media
-node_modules
+**/node_modules
 staticfiles
-static/css/app.css
-tests
+frontend/static/css/app.css
+frontend/tools
+backend/tests
